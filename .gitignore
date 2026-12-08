@@ -11,3 +11,4 @@ venv/
 .tmp/
 pip_install.log
 .tools/
+.rewrite/

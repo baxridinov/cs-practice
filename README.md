@@ -3,7 +3,8 @@
 Итоговый проект по дисциплине «Python: анализ данных»: CSV → Python → NumPy →
 Matplotlib → дашборд Yandex DataLens.
 
-- **Автор:** _(вписать ФИО и группу)_
+- **Автор:** Бахридинов Давлатбек, группа ММ-3
+- **Репозиторий:** <https://github.com/baxridinov/cs-practice> (папка `final-project/`)
 - **Данные:** `data/source.csv` — открытый архив Open-Meteo, 1 464 строки
 - **Дашборд:** [dashboard/LINK.txt](dashboard/LINK.txt) — публичная ссылка на Yandex DataLens
 - **Готовые результаты:** `results/answers.txt`, графики в `charts/`, отчёт `report.md`
