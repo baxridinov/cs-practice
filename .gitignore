@@ -6,3 +6,8 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+.pylibs/
+.wheels/
+.mplconfig/
+.tools/
+.rewrite/
