@@ -13,7 +13,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# Города и их координаты: (название, широта, долгота)
 CITIES = [
     ("Москва", 55.7558, 37.6173),
     ("Санкт-Петербург", 59.9343, 30.3351),

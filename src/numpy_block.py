@@ -13,10 +13,8 @@ def load_arrays():
     """Вернуть массивы: суточная температура и таблицу из двух столбцов."""
     rows = read_rows()
 
-    # 1) Один числовой столбец — максимальная температура за день.
     temperatures = np.array([row["temp_max_c"] for row in rows], dtype=float)
 
-    # 2) Таблица из двух числовых столбцов: температура и осадки.
     table = np.array(
         [[row["temp_max_c"], row["precipitation_mm"]] for row in rows],
         dtype=float,
@@ -34,7 +32,6 @@ def main():
     print("values.min()  =", values.min())
     print("values.std()  =", round(values.std(), 3))
 
-    # Булева маска: значения выше среднего.
     above_average = values[values > values.mean()]
     print("len(values[values > mean]) =", len(above_average))
     print(
@@ -51,7 +48,6 @@ def main():
     print("среднее по столбцам =", np.round(table.mean(axis=0), 3))
     print("максимум по столбцам =", table.max(axis=0))
 
-    # Ещё один маленький пример с маской: дни, когда шёл дождь.
     rainy = table[table[:, 1] >= 1.0]
     print(
         f"дней с осадками ≥ 1 мм: {len(rainy)} "

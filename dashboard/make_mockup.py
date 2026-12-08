@@ -55,7 +55,6 @@ def main():
     fig = plt.figure(figsize=(16, 10), dpi=110)
     fig.patch.set_facecolor(BG)
 
-    # ---- заголовок ----
     fig.text(
         0.03, 0.955,
         "Погода в четырёх городах России, 2024",
@@ -72,7 +71,6 @@ def main():
         fontsize=13, weight="bold", color="#8b5cf6", ha="right",
     )
 
-    # ---- строка фильтров и KPI ----
     fig.patches.append(
         plt.Rectangle((0.03, 0.845), 0.94, 0.055, transform=fig.transFigure,
                       facecolor=CARD, edgecolor="#d7dbe3", zorder=0)
@@ -95,7 +93,6 @@ def main():
         fontsize=10.5, color=INK,
     )
 
-    # ---- линейный график по времени ----
     ax = card(fig, [0.03, 0.475, 0.60, 0.325])
     ax.set_xticks([])
     months = [MONTH_NAMES[m] for m in monthly]
@@ -116,7 +113,6 @@ def main():
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 
-    # ---- круговая диаграмма ----
     ax = card(fig, [0.66, 0.475, 0.31, 0.325])
     ax.set_title("Доля осадков по городам", fontsize=13, color=INK, loc="left", pad=10)
     cities = list(precip_by_city)
@@ -129,7 +125,6 @@ def main():
         pctdistance=0.75,
     )
 
-    # ---- столбчатая диаграмма по категориям ----
     ax = card(fig, [0.03, 0.075, 0.40, 0.325])
     ax.set_title("Сумма осадков по городам, мм", fontsize=13, color=INK,
                  loc="left", pad=10)
@@ -142,7 +137,6 @@ def main():
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 
-    # ---- таблица ----
     ax = card(fig, [0.45, 0.075, 0.52, 0.325])
     ax.set_title("Основные значения по городам", fontsize=13, color=INK,
                  loc="left", pad=10)
@@ -175,7 +169,6 @@ def main():
         else:
             cell.set_text_props(color=INK)
 
-    # ---- подпись ----
     fig.text(
         0.03, 0.018,
         "Макет дашборда. Публичная ссылка на настоящий дашборд — в файле dashboard/LINK.txt",
@@ -190,5 +183,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

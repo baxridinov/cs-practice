@@ -14,7 +14,7 @@ from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")  # чтобы графики сохранялись без окна
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -86,7 +86,6 @@ def chart_precipitation_bar(totals):
 
     fig, ax = plt.subplots(figsize=(9, 5.5))
     bars = ax.bar(cities, values, color=[COLORS[c] for c in cities])
-    # Числовая ось начинается с нуля.
     ax.set_ylim(0, max(values) * 1.15)
     ax.set_title("Сумма осадков по городам за 2024 год", fontsize=13)
     ax.set_xlabel("Город")
