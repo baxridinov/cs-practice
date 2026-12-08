@@ -1,4 +1,4 @@
-"""Расчёты по CSV с погодой.
+﻿"""Расчёты по CSV с погодой.
 
 Здесь несколько небольших функций: каждая считает только одну вещь.
 Результаты печатаются в консоль и записываются в results/answers.txt.
@@ -175,7 +175,7 @@ def build_answers(rows):
         lines.append(
             f"  {city:<16} средняя t = {fmt(data['mean_temp'])} °C, "
             f"осадки = {fmt(data['precipitation'])} мм, "
-            f"днев с осадками = {data['rainy_days']}"
+            f"дней с осадками = {data['rainy_days']}"
         )
     lines.append("")
     lines.append(
@@ -203,3 +203,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
