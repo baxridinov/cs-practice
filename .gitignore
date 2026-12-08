@@ -1,0 +1,13 @@
+# .gitignore для проекта
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# локальные окружения и кэши (не коммитим)
+.pylibs/
+.wheels/
+.mplconfig/
+.tmp/
+pip_install.log
+.tools/
