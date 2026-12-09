@@ -57,9 +57,9 @@ print("исходный hours:", hours)
 
 
 changed_matrix = matrix.copy()
-changed_matrix[1, :] = 0        # Вторая строка на нули
-changed_matrix[:, -1] = -1      # Последний столбец на -1
-changed_matrix[1:4, 1:4] = 100  # Центральный блок 3х3 на 100
+changed_matrix[1, :] = 0        
+changed_matrix[:, -1] = -1     
+changed_matrix[1:4, 1:4] = 100  
 print("changed_matrix:\n", changed_matrix)
 print("исходная matrix:\n", matrix)
 
