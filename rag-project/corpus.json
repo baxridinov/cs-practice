@@ -1,0 +1,387 @@
+[
+ {
+  "id": "F01",
+  "text": "Высокоуровневые операции с путями файловой системой. Пример: >>> p = Path('/') >>> x = p / 'etc' / 'fstab' >>> x PosixPath('/etc/fstab') # Для преобразования пути в строку просто # передайте объект пути в функцию str() >>> str(x) '/etc/fstab' >>> x.resolve() PosixPath('/etc/fstab') Запрос свойств пути: Пример: >>> q.exists() True >>> q.is_dir() False Открытие файла: Пример: >>> with q.open() as f: f.readline() ... '# /etc/fstab: static file system information.\\n'",
+  "source": "docs-python.ru, «Модуль pathlib в Python, операции с путями ОС», раздел «Высокоуровневые операции с путями файловой системой»: https://docs-python.ru/standart-library/modul-pathlib-python/"
+ },
+ {
+  "id": "F02",
+  "text": "— Преобразование объекта пути в строку: Для преобразования объекта пути (pathlib.Path(), pathlib.PurePath() и их подклассов) в строку, используйте функцию str(): Для того ,что бы преобразовать объект пути в строку, просто передайте его в функцию str(). Пример: >>> import pathlib >>> p = pathlib.Path('myfile.txt') >>> p PosixPath('myfile.txt') >>> str(p) 'myfile.txt' >>> p = pathlib.PurePath('myfile.txt') >>> p PurePosixPath('myfile.txt') >>> str(p) 'myfile.txt'",
+  "source": "docs-python.ru, «Преобразование объекта пути pathlib в строку», раздел «Преобразование объекта пути в строку»: https://docs-python.ru/standart-library/modul-pathlib-python/preobrazovanie-obekta-puti-stroku/"
+ },
+ {
+  "id": "F03",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Пример: >>> import pathlib >>> pathlib.PurePath('my/library/setup.py').name 'setup.py' Имена дисков UNC не учитываются: Пример: >>> import pathlib >>> pathlib.PurePath('//some/share/setup.py').name 'setup.py' >>> pathlib.PurePath('//some/share').name '' Свойство PurePath.suffix возвращает строку, представляющую расширение файла, если есть: Пример: >>> import pathlib >>> pathlib.PurePath('my/library/setup.py').suffix '.py' >>> pathlib.PurePath('my/library.tar.gz').suffix '.gz' >>> pathlib.PurePath('my/library').suffix '' Изменение в Python 3.14: одиночная точка (”.”) считается допустимым суффиксом. Свойство PurePath.suffixes возвращает список, представляющий расширения файла, если есть:",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F04",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Пример: >>> import pathlib >>> pathlib.PurePath('my/library.tar.gar').suffixes ['.tar', '.gar'] >>> pathlib.PurePath('my/library.tar.gz').suffixes ['.tar', '.gz'] >>> pathlib.PurePath('my/library').suffixes [] Изменение в Python 3.14: одиночная точка (”.”) считается допустимым суффиксом. Свойство PurePath.stem возвращает строку, представляющую последний компонент пути без суффикса: Пример: >>> import pathlib >>> pathlib.PurePath('my/library.tar.gz').stem 'library.tar' >>> pathlib.PurePath('my/library.tar').stem 'library' >>> pathlib.PurePath('my/library').stem 'library' Метод PurePath.as_posix() возвращает строковое представление пути с косыми чертами '/':",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F05",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Пример: >>> import pathlib >>> pathlib.PurePath('/a/b').is_absolute() True >>> pathlib.PurePath('a/b').is_absolute() False >>> pathlib.PurePath('c:/a/b').is_absolute() True >>> pathlib.PurePath('/a/b').is_absolute() False >>> pathlib.PurePath('c:').is_absolute() False >>> pathlib.PurePath('//some/share').is_absolute() True Новое в версии Python 3.9. Метод PurePath.is_relative_to() возвращает значение True, если путь PurePath является относительным пути other. Пример: >>> from pathlib import PurePath >>> p = PurePath('/etc/passwd') >>> p.is_relative_to('/etc') True >>> p.is_relative_to('/usr') False",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F06",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Пример: >>> import pathlib >>> pathlib.PurePath('/etc').joinpath('passwd') PurePosixPath('/etc/passwd') >>> pathlib.PurePath('/etc').joinpath(PurePosixPath('passwd')) PurePosixPath('/etc/passwd') >>> pathlib.PurePath('/etc').joinpath('init.d', 'apache2') PurePosixPath('/etc/init.d/apache2') >>> pathlib.PurePath('c:').joinpath('/Program Files') PureWindowsPath('c:/Program Files') Изменено в версии Python 3.12: Добавлен аргумент case_sensitivity. Метод PurePath.match() сравнивает исходный путь с предоставленным шаблоном pattern в стиле модуля glob. Метод PurePath.match вернет True если сопоставление прошло успешно и False в противном случае.",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F07",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Пример: >>> import pathlib >>> p = pathlib.PurePath('/etc/passwd') >>> p.relative_to('/') PurePosixPath('etc/passwd') >>> p.relative_to('/etc') PurePosixPath('passwd') >>> p.relative_to('/usr') Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"pathlib.py\", line 694, in relative_to .format(str(self), str(formatted))) ValueError: '/etc/passwd' does not start with '/usr'",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F08",
+  "text": "Получение компонентов, сравнение и проверка пути файловой системы. Метод PurePath.with_suffix() возвращает новый объект пути с измененным suffix. Если исходный путь не имеет расширения suffix, то к окончанию пути тупо добавляется переданный suffix . Если суффикс suffix='' - является пустой строкой, исходный суффикс удаляется: Пример: >>> import pathlib >>> p = pathlib.PurePath('c:/Downloads/pathlib.tar.gz') >>> p.with_suffix('.bz2') PureWindowsPath('c:/Downloads/pathlib.tar.bz2') >>> p = pathlib.PurePath('README') >>> p.with_suffix('.txt') PureWindowsPath('README.txt') >>> p = pathlib.PurePath('README.txt') >>> p.with_suffix('') PureWindowsPath('README')",
+  "source": "docs-python.ru, «Манипуляции с путями файловой системы средствами pathlib», раздел «Получение компонентов, сравнение и проверка пути файловой системы»: https://docs-python.ru/standart-library/modul-pathlib-python/manipuljatsii-putjami-fajlovoj-sistemy-sistemnyh-vyzovov/"
+ },
+ {
+  "id": "F09",
+  "text": "Изменено в Python 3.14: Методы, перечисленные ниже, теперь возвращают False, вместо того чтобы возбуждать исключения OSError, возникающие на уровне операционной системы. В предыдущих версиях некоторые виды OSError подавлялись, а другие - возбуждались. Новое поведение согласовано с функциями os.path.exists(), os.path.isdir() и подобными. Чтобы получить статус файла без подавления ошибок, используйте метод stat(). Метод Path.exists(*, follow_symlinks=True) проверяет существование пути path файловой системы. Другими словами, указывает ли путь к существующему файлу или каталогу. По умолчанию, этот метод следует за символическими ссылками. Чтобы исключить символические ссылки, добавьте аргумент follow_symlinks=False (добавлен в Python 3.12).",
+  "source": "docs-python.ru, «Проверить наличие файла/каталога/ссылки и т.д. средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelit-tip-puti-fajlovoj-sistemy-fajl-katalog-ssylka/"
+ },
+ {
+  "id": "F10",
+  "text": ">>> from pathlib import Path >>> Path('.').exists() True >>> Path('setup.py').exists() True >>> Path('/etc').exists() True >>> Path('nonexistentfile').exists() False Примечание. Если путь path указывает на символическую ссылку, то метод Path.exists() возвращает информацию о том, указывает ли символическая ссылка на существующий файл или каталог. Изменено в Python 3.12: добавлен аргумент follow_symlinks. Метод Path.is_dir() вернет True, если путь path указывает на каталог, или символическую ссылку, указывающую на каталог. Метод вернет False если путь указывает на файл другого типа.",
+  "source": "docs-python.ru, «Проверить наличие файла/каталога/ссылки и т.д. средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelit-tip-puti-fajlovoj-sistemy-fajl-katalog-ssylka/"
+ },
+ {
+  "id": "F11",
+  "text": "Значение False также возвращается, если путь не существует или является неработающей символической ссылкой. Метод может вернуть False при отсутствии доступа к директории или символической ссылке, указывающей на директорию. По умолчанию, этот метод следует за символическими ссылками. Чтобы исключить символические ссылки, добавьте аргумент follow_symlinks=False (добавлен в Python 3.13). Пример: >>> from pathlib import Path >>> Path('/some/to/directory').is_dir() True >>> Path('/some/to/file.ext').is_dir() False >>> Path('/some/to/symlink').is_dir() False Изменено в Python 3.13: добавлен аргумент follow_symlinks.",
+  "source": "docs-python.ru, «Проверить наличие файла/каталога/ссылки и т.д. средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelit-tip-puti-fajlovoj-sistemy-fajl-katalog-ssylka/"
+ },
+ {
+  "id": "F12",
+  "text": "Метод Path.is_file() вернет True, если путь path указывает на файл или символическую ссылку, указывающую на обычный файл. Метод вернет False, если путь указывает на файл другого типа. Значение False также возвращается, если путь не существует или является неработающей символической ссылкой. Метод может вернуть False при отсутствии доступа к файлу или символической ссылке, указывающей на файл. По умолчанию, этот метод следует за символическими ссылками. Чтобы исключить символические ссылки, добавьте аргумент follow_symlinks=False (добавлен в Python 3.13). Пример: >>> from pathlib import Path >>> Path('/some/to/directory').is_file() False >>> Path('/some/to/file.ext').is_file() True >>> Path('/some/to/symlink').is_file() False",
+  "source": "docs-python.ru, «Проверить наличие файла/каталога/ссылки и т.д. средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelit-tip-puti-fajlovoj-sistemy-fajl-katalog-ssylka/"
+ },
+ {
+  "id": "F13",
+  "text": "В Windows точкой монтирования считается корневая буква диска (например, c:\\), общий ресурс UNC (например, \\\\server\\share) или подключенный каталог файловой системы. Изменено в Python 3.12: добавлена ​​поддержка Windows. Пример: >>> from pathlib import Path >>> Path('/some/to/directory').is_mount() False >>> Path('/some/to/mount').is_mount() True >>> Path('/some/to/file.ext').is_mount() False Метод Path.is_symlink() вернет True, если путь path указывает на символическую ссылку, иначе вернет False. Значение False также возвращается, если путь path не существует. Метод может вернуть False при отсутствии доступа к символической ссылке.",
+  "source": "docs-python.ru, «Проверить наличие файла/каталога/ссылки и т.д. средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelit-tip-puti-fajlovoj-sistemy-fajl-katalog-ssylka/"
+ },
+ {
+  "id": "F14",
+  "text": "Описанные ниже методы позволяют производить чтение и запись в файл средствами модуля pathlib. Данные методы принадлежат экземпляру, созданному из класса Path(). Так же класс pathlib.Path() поддерживает все операции по манипуляции с путями файловой системы. Смотрите другие методы и свойства, доступные экземпляру класса Path() модуля pathlib. — Открыть файл для чтения/записи — Прочитать двоичный файл — Прочитать текстовый файл — Записать двоичные данные в файл — Записать текстовые данные в файл Метод Path.open() открывает файл, на который указывает путь path, как это делает встроенная функция open(): Пример: >>> from pathlib import Path >>> p = Path('setup.py') >>> with p.open() as f: ... f.readline() ... '#!/usr/bin/env python3\\n'",
+  "source": "docs-python.ru, «Открытие файла, чтение и запись информации средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/otkrytie-fajla-chtenie-zapis-informatsii/"
+ },
+ {
+  "id": "F15",
+  "text": "Метод Path.read_bytes() вернет двоичное содержимое указанного файла в виде байтового объекта: Пример: >>> from pathlib import Path >>> p = Path('my_binary_file') >>> p.write_bytes(b'Binary file contents') 20 >>> p.read_bytes() b'Binary file contents' В результате работы метода, файл открывается, а затем закрывается. Метод Path.read_text() вернет декодированное содержимое указанного файла в виде строки: Пример: >>> from pathlib import Path >>> p = Path('my_text_file') >>> p.write_text('Text file contents') 18 >>> p.read_text() 'Text file contents' В результате работы метода, файл открывается, а затем закрывается. Необязательные параметры имеют то же значение, что и встроенная функция open(). Изменено в Python 3.13: добавлен аргумент newline=None.",
+  "source": "docs-python.ru, «Открытие файла, чтение и запись информации средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/otkrytie-fajla-chtenie-zapis-informatsii/"
+ },
+ {
+  "id": "F16",
+  "text": "Метод Path.write_bytes() открывает файл в байтовом режиме для записи, записывает в него данные data и закрывает его: Пример: >>> from pathlib import Path >>> p = Path('my_binary_file') >>> p.write_bytes(b'Binary file contents') 20 >>> p.read_bytes() b'Binary file contents' Существующий файл с тем же именем перезаписывается. Необязательные параметры имеют то же значение, что и встроенная функция open(). Метод Path.write_text() открывает файл для записи в текстовом режиме, записывает в него данные data и закрывает его: Пример: >>> from pathlib import Path >>> p = Path('my_text_file') >>> p.write_text('Text file contents') 18 >>> p.read_text() 'Text file contents'",
+  "source": "docs-python.ru, «Открытие файла, чтение и запись информации средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/otkrytie-fajla-chtenie-zapis-informatsii/"
+ },
+ {
+  "id": "F17",
+  "text": "— С версии Python-3.8 метод Path.rename() вернет новый экземпляр pathlib.Path(), содержащий новый путь. — Если target является объектом пути, то его можно использовать для дальнейших манипуляций файлом с новым именем. — В Unix, если target существует и является файлом, то он будет автоматически заменен, если у пользователя есть разрешение. Пример: >>> from pathlib import Path >>> p = Path('foo') >>> p.open('w').write('some text') 9 >>> target = Path('bar') >>> p.rename(target) >>> target.open().read() 'some text' >>> target.unlink() Переместить файл при помощи Path.rename() можно следующим образом:",
+  "source": "docs-python.ru, «Перемещение/переименование/замена файла или каталога средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/pereimenovanie-zamena-fajla-kataloga/"
+ },
+ {
+  "id": "F18",
+  "text": "from pathlib import Path path_file = Path('/path/to/file.txt') # создадим новый путь `'/path/to/other` path_other = path_file.parent / 'other' # проверим, есть ли такая папка if not path_other.is_dir(): # если нет то создадим path_other.mkdir() # перемещаем файл из директории `/path/to/` в `/path/to/other` path_file.rename(path_other / path_file.name) Метод Path.replace() переименует файл или каталог пути path в указанную цель target. Значение target может быть либо строкой, либо другим объектом пути.",
+  "source": "docs-python.ru, «Перемещение/переименование/замена файла или каталога средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/pereimenovanie-zamena-fajla-kataloga/"
+ },
+ {
+  "id": "F19",
+  "text": "— С версии Python-3.8 метод Path.rename() вернет новый экземпляр pathlib.Path(), содержащий новый путь. — Если target является объектом пути, то его можно использовать для дальнейших манипуляций файлом с новым именем. — Если target указывает на существующий файл или каталог, то он будет безоговорочно заменен. Пример: >>> p = Path('myfile.txt') >>> p.write_text('This is short text') 18 >>> p.replace('other-file.ext') # Поведение метода до версии Python-3.8 >>> p.is_file() False >>> p PosixPath('myfile.txt') >>> p = Path('other-file.ext') >>> p.read_text() 'This is short text' >>> p.unlink() Переместить файл при помощи Path.replace() можно следующим образом:",
+  "source": "docs-python.ru, «Перемещение/переименование/замена файла или каталога средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/pereimenovanie-zamena-fajla-kataloga/"
+ },
+ {
+  "id": "F20",
+  "text": "Описанные ниже методы позволяют произвести рекурсивный обход дерева каталога и получить список файлов средствами модуля pathlib. Данные методы принадлежат экземпляру, созданному из класса Path(). Так как класс pathlib.Path() наследуется от класса pathlib.PurePath(), следовательно он поддерживает все операции по манипуляции с путями файловой системы. — Выбрать файлы из каталога в соответствии с шаблоном, — Рекурсивный отбор файлов из каталога по шаблону, — Получение итератора содержимого каталога. — Сравнение Path.glob() и Path.rglob() с модулем glob в Python Метод Path.glob() возвращает ленивый итератор/итерируемый объект со всеми объектами Path любого типа, найденных по относительному pattern-шаблону, расположенных в каталоге, указанном в пути path.",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F21",
+  "text": "Шаблоны pattern те же, что и для fnmatch, с добавлением \"**\", что означает \"этот каталог и все подкаталоги рекурсивно\". Другими словами, шаблон '**' указывает на рекурсивный обход каталога в глубину, указанного в пути path, и всех его подкаталогов: Дополнительно смотрите материал \"Справка по языку шаблонов операционной системы\" Использование шаблона '**' в больших деревьях каталогов может занять слишком много времени. Сортировка Порядок возврата не гарантирован. Если нужен стабильный порядок: Пример: for path in sorted(Path(\".\").glob(\"*.py\")): print(path) Документация прямо указывает: пути возвращаются in no particular order, поэтому при необходимости нужно сортировать самому. Регистр букв Параметр: Пример: case_sensitive=None",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F22",
+  "text": "По умолчанию поведение зависит от платформы: — Linux/macOS обычно чувствительны к регистру — Windows обычно нечувствителен к регистру Можно задать явно: Пример: Path(\".\").glob(\"*.TXT\", case_sensitive=False) case_sensitive появился в Python 3.12. Символические ссылки По умолчанию или когда для ключевого аргумента recurse_symlinks установлено значение False, то этот метод следует за символическими ссылками, за исключением случаев расширения подстановочных знаков **. Установите для recurse_symlinks значение True, чтобы всегда переходить по символическим ссылкам. Параметр: Пример: recurse_symlinks=False По умолчанию Path.glob() следует по симлинкам, кроме случая раскрытия **. Если поставить: Пример: Path(\".\").glob(\"**/*.py\", recurse_symlinks=True)",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F23",
+  "text": "тогда он будет следовать по симлинкам и при рекурсивном обходе. Параметр recurse_symlinks добавлен в Python 3.13. Ошибки доступа Начиная с Python 3.13, ошибки OSError при сканировании файловой системы подавляются, включая PermissionError при доступе к директориям без прав чтения. То есть glob() может просто пропустить недоступную директорию, а не упасть. Отличие от glob.glob() Path.glob() возвращает объекты Path, а не строки. Пример: from pathlib import Path import glob print(list(Path(\".\").glob(\"*.py\"))) # [PosixPath('main.py')] print(glob.glob(\"*.py\")) # ['main.py'] Ещё важные отличия: — Path.glob() включает путь-основание как префикс результата — Path.glob() не считает файлы с точкой скрытыми особым образом — ** в pathlib всегда рекурсивный",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F24",
+  "text": "Метод Path.rglob() работает подобно вызову метода Path.glob() с добавлением конструкции '**/' перед заданным относительным шаблоном pattern, тем самым по умолчанию производит рекурсивный поиск файлов, соответствующих pattern: Дополнительно смотрите материал \"Справка по языку шаблонов операционной системы\" Пример: >>> from pathlib import Path >>> sorted(Path().rglob(\"*.py\")) [PosixPath('build/lib/pathlib.py'), PosixPath('docs/conf.py'), PosixPath('pathlib.py'), PosixPath('setup.py'), PosixPath('test_pathlib.py')] Изменено в версии Python 3.11: возвращает только каталоги, если шаблон pattern заканчивается разделителем компонентов пути (os.sep или os.altsep).",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F25",
+  "text": "Эти различия отдельно перечислены в документации Python. Практический шаблон использования Пример: from pathlib import Path root = Path(\"/var/www\") php_files = sorted( path for path in root.glob(\"**/*.php\") if path.is_file() ) for file in php_files: print(file) Итого: Path.glob() возвращает ленивую последовательность Path-объектов, найденных по относительному glob-шаблону. Для списка используешь list(), для стабильного порядка — sorted(), для отбора только файлов или только папок — is_file() / is_dir(). Изменено в Python 3.11: возвращает только каталоги, если шаблон pattern заканчивается разделителем компонентов пути (os.sep или os.altsep).",
+  "source": "docs-python.ru, «Список файлов в папке/каталоге по шаблону средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/poluchit-spisok-fajlov-direktorii/"
+ },
+ {
+  "id": "F26",
+  "text": "Метод Path.walk() модуля pathlib генерирует имена файлов в дереве каталогов, перемещаясь по дереву либо сверху вниз, либо снизу вверх. Для каждого каталога, корнем которого является self (включая self, но исключая ‘.’ и ‘..’) метод возвращает кортеж из трех элементов (dirpath, dirnames, filenames): — dirpath - это путь к каталогу, который в данный момент просматривается, — dirnames - это список строк для имен подкаталогов в dirpath (исключая '.' и '..'), — filenames - это список строк для имен файлов, не относящихся к каталогу, в dirpath. Чтобы получить полный путь (который начинается с self) к файлу или каталогу в dirpath, нужно выполнить команду dirpath / name. Сортируются списки или нет, зависит от файловой системы.",
+  "source": "docs-python.ru, «Метод walk() модуля pathlib в Python, рекурсивный обход каталога»: https://docs-python.ru/standart-library/modul-pathlib-python/metod-walk/"
+ },
+ {
+  "id": "F27",
+  "text": "Если необязательный аргумент top_down имеет значение True (по умолчанию), то кортежи (dirpath, dirnames, filenames) для каталога генерируется раньше кортежей для любого из его подкаталогов (т.е. каталоги просматриваются сверху вниз). Если top_down имеет значение False, то кортежи (dirpath, dirnames, filenames) для каталога генерируется после кортежей для всех его подкаталогов (т.е. каталоги просматриваются снизу вверх). Независимо от значения top_down, список подкаталогов извлекается до того, как будут пройдены кортежи каталога и его подкаталогов.",
+  "source": "docs-python.ru, «Метод walk() модуля pathlib в Python, рекурсивный обход каталога»: https://docs-python.ru/standart-library/modul-pathlib-python/metod-walk/"
+ },
+ {
+  "id": "F28",
+  "text": "Когда top_down имеет значение True, вызывающая сторона может изменять список имен каталогов dirnames на месте (например, используя del или срез), а Path.walk() будет рекурсивно обращаться только к подкаталогам, имена которых остаются в dirnames. Такое поведение можно использовать для сокращения поиска, или для установления определенного порядка посещения, или даже для информирования Path.walk() о каталогах, которые вызывающий объект создает или переименовывает, прежде чем метод снова возобновит обход. Изменение dirnames, когда top_down=False не влияет на поведение Path.walk(), т. к. каталоги в dirnames уже созданы к моменту, когда dirnames передаются вызывающему объекту.",
+  "source": "docs-python.ru, «Метод walk() модуля pathlib в Python, рекурсивный обход каталога»: https://docs-python.ru/standart-library/modul-pathlib-python/metod-walk/"
+ },
+ {
+  "id": "F29",
+  "text": "Важно!. Нужно понимать, что установка follow_symlinks=True может привести к бесконечной рекурсии, если ссылка указывает на собственный родительский каталог. Метод Path.walk() не отслеживает каталоги, которые он уже посетил. Примечание. Метод Path.walk() предполагает, что каталоги, по которым он проходит, не изменяются во время выполнения. Например, если каталог из dirnames был заменен символической ссылкой, а follow_symlinks=False, то Path.walk() все равно попытается спуститься в него. Чтобы предотвратить такое поведение, нужно удалить измененные каталоги из dirnames, если это необходимо. Примечание. В отличие от os.walk(), Path.walk() перечисляет символические ссылки на каталоги в filenames, если значение follow_symlinks=False.",
+  "source": "docs-python.ru, «Метод walk() модуля pathlib в Python, рекурсивный обход каталога»: https://docs-python.ru/standart-library/modul-pathlib-python/metod-walk/"
+ },
+ {
+  "id": "F30",
+  "text": "Пример использования Path.walk().. Пример представляет собой простую реализацию shutil.rmtree(). Обход дерева снизу вверх очень важен, поскольку Path.rmdir() не позволяет удалить каталог, пока он не станет пустым. ОСТОРОЖНО: Это опасно! Например, если delete == Path('/'), то запуск примера может привести к удалению всех файлов. Пример: from pathlib import Path # удаляет все, что доступно из каталога 'delete_dir'. delete = Path('delete_dir') for root, dirs, files in delete.walk(top_down=False): for name in files: (root / name).unlink() for name in dirs: (root / name).rmdir()",
+  "source": "docs-python.ru, «Метод walk() модуля pathlib в Python, рекурсивный обход каталога», раздел «Пример использования Path.walk()»: https://docs-python.ru/standart-library/modul-pathlib-python/metod-walk/"
+ },
+ {
+  "id": "F31",
+  "text": "Определить текущий каталог или каталог пользователя. Описанные ниже методы позволяют получить текущий каталог или каталог пользователя, сравнивать и преобразовать путь в абсолютный. Данные методы принадлежат экземпляру, созданному из класса Path(). Так как класс pathlib.Path() наследуется от класса pathlib.PurePath(), следовательно, он поддерживает все операции по манипуляции с путями файловой системы. Смотрите другие методы и свойства, доступные экземпляру класса Path() модуля pathlib. — Получить текущий каталог, — Получить домашний каталог текущего пользователя, — Преобразовать путь из конструкций '~' и '~user', — Преобразовать путь в абсолютный, — Сравнить два пути.",
+  "source": "docs-python.ru, «Определение положения в файловой системе средствами pathlib», раздел «Определить текущий каталог или каталог пользователя»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelenie-tekuschego-polozhenija-fajlovoj-sisteme/"
+ },
+ {
+  "id": "F32",
+  "text": "Определить текущий каталог или каталог пользователя. Метод Path.cwd() вернет новый объект пути path, представляющий текущий каталог, как это делает функция os.getcwd(): Пример: >>> from pathlib import Path >>> Path.cwd() PosixPath('/home/antoine/pathlib') Метод Path.home() вернет новый объект пути path, представляющий домашний каталог пользователя, как это делает функция os.path.expanduser(): Пример: >>> from pathlib import Path >>> Path.home() PosixPath('/home/antoine') Метод Path.expanduser() вернет объект абсолютного пути path с замененными пользовательскими конструкциями, такими как '~' и '~user', так же как это делает функция os.path.expanduser():",
+  "source": "docs-python.ru, «Определение положения в файловой системе средствами pathlib», раздел «Определить текущий каталог или каталог пользователя»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelenie-tekuschego-polozhenija-fajlovoj-sisteme/"
+ },
+ {
+  "id": "F33",
+  "text": "Определить текущий каталог или каталог пользователя. — Если путь не существует, а для параметра strict установлено значение True, вызывается исключение FileNotFoundError. — Если strict=False, то путь разрешается насколько это возможно и любой остаток добавляется без проверки его существования. Если вдоль пути разрешения встречается бесконечный цикл, вызывается исключение RuntimeError. Изменено в Python 3.13: Циклические символические ссылки обрабатываются так же, как и другие ошибки: исключение OSError возникает в строгом режиме strict=True, а в нестрогом режиме не возникает никаких исключений. В предыдущих версиях, исключение RuntimeError возникало независимо от значения аргумента strict.",
+  "source": "docs-python.ru, «Определение положения в файловой системе средствами pathlib», раздел «Определить текущий каталог или каталог пользователя»: https://docs-python.ru/standart-library/modul-pathlib-python/opredelenie-tekuschego-polozhenija-fajlovoj-sisteme/"
+ },
+ {
+  "id": "F34",
+  "text": "Описанные ниже методы позволяют создать/удалить файл, каталог или символическую ссылку средствами модуля pathlib. Данные методы принадлежат экземпляру, созданному из класса Path(). Смотрите другие методы и свойства, доступные экземпляру класса pathlib.Path(). — Создать новый каталог и все его подкаталоги, — Создать пустой файл по указанному пути, — Создать жесткую ссылку, — Создать жесткую ссылку (устарело), — Создать символическую ссылку, — Удалить файл или символическую ссылку, — Удалить пустой каталог. Метод Path.mkdir() создает новый каталог по заданному пути path. Если указан режим mode, он объединяется со значением umask, для определения режима файла и флагов доступа. Если путь уже существует, вызывается исключение FileExistsError.",
+  "source": "docs-python.ru, «Создание/удаление файла/каталога или ссылки средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/sozdanie-udalenie-fajla-kataloga-ssylki/"
+ },
+ {
+  "id": "F35",
+  "text": "— Если parents=True, то будут созданы все отсутствующие каталоги нового пути, если это необходимости. Отсутствующие каталоги создаются с разрешениями по умолчанию без учета указанного режима mode, имитируя команду POSIX mkdir -p. — Если parents=False (по умолчанию), то отсутствующие каталоги будут вызывать исключение FileNotFoundError. — Если exist_ok=False (по умолчанию), то вызывается исключение FileExistsError, если целевой каталог уже существует. — Если exist_ok=True, то исключения FileExistsError будут игнорироваться. Имитирует команду mkdir -p, но только в том случае, если последний компонент пути не является существующим файлом. Метод Path.touch() создает пустой файл с заданным разрешением по указанному пути path.",
+  "source": "docs-python.ru, «Создание/удаление файла/каталога или ссылки средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/sozdanie-udalenie-fajla-kataloga-ssylki/"
+ },
+ {
+  "id": "F36",
+  "text": ">>> from pathlib import Path >>> p = Path('myfile.ext') >>> p.touch(mode=0o644) >>> p.is_dir() False >>> p.is_file() True >>> p.unlink() — Если указан режим mode, он объединяется со значением umask процесса для определения режима файла и флагов доступа. — Если файл уже существует, функция завершается успешно. — Если аргумент exist_ok имеет значение True, то его время модификации обновляется до текущего времени, в противном случае вызывается исключение FileExistsError. Метод Path.hardlink_to() делайте путь, указанный в Path жесткой ссылкой на файл, указанный в target. Примечание. Порядок аргументов (target, link) является обратным по сравнению с os.link(). Пример: >>> from pathlib import Path >>> p = Path('mylink') >>> p.hardlink_to('setup.py')",
+  "source": "docs-python.ru, «Создание/удаление файла/каталога или ссылки средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/sozdanie-udalenie-fajla-kataloga-ssylki/"
+ },
+ {
+  "id": "F37",
+  "text": "Не рекомендуется, начиная с Python 3.10: этот метод устарел в пользу Path.hardlink_to(), поскольку порядок аргументов Path.link_to() не совпадает с порядком аргументов Path.symlink_to(). Метод Path.symlink_to() создает символическую ссылку с именем, указанным в path и указывающую на путь target. В Windows target_is_directory должен быть True (по умолчанию False), если целью ссылки является каталог. В POSIX значение target_is_directory игнорируется. Пример: >>> from pathlib import Path >>> p = Path('mylink') >>> p.symlink_to('setup.py') >>> p.resolve() PosixPath('/home/antoine/pathlib/setup.py') >>> p.stat().st_size 956 >>> p.lstat().st_size 8 Примечание. Порядок аргументов (link, target) в функции os.symlink() является обратным.",
+  "source": "docs-python.ru, «Создание/удаление файла/каталога или ссылки средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/sozdanie-udalenie-fajla-kataloga-ssylki/"
+ },
+ {
+  "id": "F38",
+  "text": "Изменено в Python 3.13: вызывает исключение pathlib.UnsupportedOperation (исключение также добавлено в Python 3.13) если os.symlink() недоступен. В предыдущих версиях вместо этого возникал NotImplementedError. Метод Path.unlink() удаляет файл или символическую ссылку, указанную в пути path. Файл или символическая ссылка должны иметь соответствующее разрешение. Пример: >>> from pathlib import Path >>> p = Path('some/dir/myfile.ext') >>> p.unlink() — Если путь указывает на каталог, то используйте функцию Path.rmdir(). — Если аргумент missing_ok равен False (по умолчанию), то вызывается исключение FileNotFoundError если путь не существует. — Если аргумент missing_ok равен True, то исключения FileNotFoundError будет игнорироваться аналогично команде POSIX rm -f.",
+  "source": "docs-python.ru, «Создание/удаление файла/каталога или ссылки средствами pathlib»: https://docs-python.ru/standart-library/modul-pathlib-python/sozdanie-udalenie-fajla-kataloga-ssylki/"
+ },
+ {
+  "id": "F39",
+  "text": "Подстановочные знаки для шаблонов Path.glob() и Path.rglob(). Следующие подстановочные знаки поддерживаются в шаблонах pattern для методов Path.full_match(), Path.glob() и Path.rglob(): — '**' (весь сегмент): Соответствует любому количеству сегментов файла или каталога, включая ноль. — '*' (весь сегмент): Соответствует одному сегменту файла или каталога. — '*' (часть сегмента): Соответствует любому количеству символов, не являющихся разделителем, включая ноль. — '?': Соответствует одному символу, не являющемуся разделителем. — '[seq]': Соответствует одному символу в последовательности seq. — '[!seq]': Соответствует одному символу, которого нет в последовательности seq.",
+  "source": "docs-python.ru, «Справка по языку шаблонов для операционной системы», раздел «Подстановочные знаки для шаблонов Path.glob() и Path.rglob()»: https://docs-python.ru/standart-library/modul-pathlib-python/spravka-iazyku-shablonov-operatsionnoi-sistemy/"
+ },
+ {
+  "id": "F40",
+  "text": "Подстановочные знаки для шаблонов Path.glob() и Path.rglob(). Для буквального соответствия, необходимо заключить метасимволы в квадратные скобки. Например, '[?]' соответствует символу '?'. Подстановочный знак '**' позволяет выполнять рекурсивный поиск в дереве каталогов. Несколько примеров: — '**/*' - Любой путь, содержащий хотя бы один сегмент. — '**/*.py' - Любой путь, конечный сегмент которого заканчивается '.py'. — 'assets/**' Любой путь, начинающийся с 'assets/'. — 'assets/**/*' Любой путь, начинающийся с 'assets/', за исключением самого 'assets/'. Примечание. С помощью подстановочного знака '**' можно перейти к каждому каталогу в дереве (рекурсивно). Поиск в больших деревьях каталогов может занять много времени.",
+  "source": "docs-python.ru, «Справка по языку шаблонов для операционной системы», раздел «Подстановочные знаки для шаблонов Path.glob() и Path.rglob()»: https://docs-python.ru/standart-library/modul-pathlib-python/spravka-iazyku-shablonov-operatsionnoi-sistemy/"
+ },
+ {
+  "id": "F41",
+  "text": "Копирование файла с сохранением режима доступа к нему. Пример: import shutil shutil.copy(src, dst, *, follow_symlinks=True) — src - str, исходное место/путь копируемого файла , — dst - str, место/путь назначения нового файла, — follow_symlinks=True - что делать с символическими ссылками. — str имя скопированного dst. Функция copy() модуля shutil копирует файл src в файл или каталог dst. Аргументы src и dst должны быть строками. Возвращает путь к вновь созданному файлу.",
+  "source": "docs-python.ru, «Функция copy() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copy-modulja-shutil/"
+ },
+ {
+  "id": "F42",
+  "text": "— Если dst указывает на каталог, то файл будет скопирован в dst с использованием базового имени файла из src. — Если follow_symlinks имеет значение false, а src является символической ссылкой, то dst будет создан как символическая ссылка. — Если follow_symlinks имеет значение true и src является символической ссылкой, то dst будет копией файла, на который ссылается src. Функция shutil.copy() копирует данные файла и режима доступа к файлу. Другие метаданные, такие как время создания и время изменения файла не сохраняются. Чтобы сохранить все метаданные файла из оригинала, используйте функцию shutil.copy2().",
+  "source": "docs-python.ru, «Функция copy() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copy-modulja-shutil/"
+ },
+ {
+  "id": "F43",
+  "text": "Копирование файла с сохранением всех метаданных. Пример: import shutil shutil.copy2(src, dst, *, follow_symlinks=True) — src - str, исходное место/путь копируемого файла , — dst - str, место/путь назначения нового файла, — follow_symlinks=True - что делать с символическими ссылками. — Нет. Функция copy2() модуля shutil работает идентично функции shutil.copy() за исключением того, что shutil.copy2() также пытается сохранить метаданные файла. Когда аргумент follow_symlinks имеет значение false, а src является символической ссылкой, то функция shutil.copy2() пытается скопировать все метаданные из символической ссылки src во вновь созданную символическую ссылку dst. Однако эта функция доступна не на всех платформах.",
+  "source": "docs-python.ru, «Функция copy2() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copy2-modulja-shutil/"
+ },
+ {
+  "id": "F44",
+  "text": "Копировать содержимое файла без метаданных. Пример: import shutil shutil.copyfile(src, dst, *, follow_symlinks=True) — src - исходное место/путь копируемого файла , — dst - место/путь назначения нового файла, — follow_symlinks=True - что делать с символическими ссылками. — str имя скопированного dst. Функция copyfile() модуля shutil копирует содержимое файла, без метаданных, с именем src в файл с именем dst наиболее эффективным способом. В случае успеха возвращает имя скопированного dst. Аргументы src и dst - это похожие на пути объекты или имена путей, заданные в виде строк.",
+  "source": "docs-python.ru, «Функция copyfile() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copyfile-modulja-shutil/"
+ },
+ {
+  "id": "F45",
+  "text": "Возвращаемое значение:. — str каталог назначения dst. Функция copytree() модуля shutil рекурсивно копирует все дерево каталогов с корнем в src в каталог с именем dst и возвращает каталог назначения dst. Аргумент dirs_exist_ok позволяет НЕ ВЫЗЫВАТЬ исключение, если dst или какой-либо родительский каталог уже существует. Права и время доступа/изменения каталогов копируются с помощью функции shutil.copystat(), отдельные файлы копируются с помощью функции shutil.copy2(). Если аргумент follow_symlinks имеет значение True, то метаданные исходных ссылок будут скопированы, насколько позволяет платформа. Если False или None, то будет создана новая символическая ссылка.",
+  "source": "docs-python.ru, «Функция copytree() модуля shutil в Python», раздел «Описание shutil.copytree()»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copytree-modulja-shutil/"
+ },
+ {
+  "id": "F46",
+  "text": "Когда аргумент symlinks имеет значение False и если файл, на который указывает символическая ссылка не существует, то будет добавлено исключение в список ошибок Error, возникших в конце процесса копирования. Можно установить необязательный флаг ignore_dangling_symlinks в значение True, если хотите отключить это исключение. Обратите внимание, что этот параметр не влияет на платформы, которые не поддерживают функцию os.symlink(). Если задано ignore, это должен быть вызываемая функция, которая будет получать в качестве аргументов каталог dst и список его содержимого, возвращаемый os.listdir(). Поскольку shutil.copytree() вызывается рекурсивно, то игнорирование будет вызываться один раз для каждого вложенного копируемого каталога.",
+  "source": "docs-python.ru, «Функция copytree() модуля shutil в Python», раздел «Описание shutil.copytree()»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-copytree-modulja-shutil/"
+ },
+ {
+  "id": "F47",
+  "text": "Рекурсивно переместить файл или каталог. Пример: import shutil shutil.move(src, dst, copy_function=copy2) — src - строка с исходным путем к файлу или каталогу; — dst - строка с путем назначения; — copy_function=copy2 - функция, которая используется для копирования, если обычное перемещение выполнить нельзя. — путь назначения dst. Функция move() модуля shutil перемещает файл или каталог из src в dst. Если объяснить простыми словами, она делает то же самое, что вы бы сделали вручную: — нашли файл или каталог; — перенесли его в другое место; — при необходимости переименовали его. Функция ведет себя по-разному в зависимости от ситуации:",
+  "source": "docs-python.ru, «Функция move() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-move-modulja-shutil/"
+ },
+ {
+  "id": "F48",
+  "text": "— если dst - существующий каталог, то src помещается внутрь него; — если dst уже существует и не является каталогом, результат зависит от поведения os.rename(); — если источник и назначение находятся в одной файловой системе, обычно используется os.rename(); — если перемещение идет между разными файловыми системами, Python сначала копирует объект, а потом удаляет исходный; — если перемещается символическая ссылка, создается новая ссылка, указывающая на ту же цель, а старая удаляется. — внутри одного диска перемещение обычно выполняется быстро; — между разными дисками файл сначала копируется, а потом удаляется; — каталоги тоже можно перемещать, и внутри них перемещается все содержимое; — символические ссылки обрабатываются отдельно.",
+  "source": "docs-python.ru, «Функция move() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-move-modulja-shutil/"
+ },
+ {
+  "id": "F49",
+  "text": "move():. В этом случае перемещается целый каталог вместе со всем содержимым. — move() перемещает файл или каталог; — если нужно, она работает как переименование; — если перемещение невозможно напрямую, Python копирует объект и удаляет исходный; — для каталогов перемещение происходит рекурсивно; — результатом функции является путь назначения. shutil.move() - это удобная функция для перемещения файлов и каталогов в Python.Она особенно полезна, когда не хочется вручную проверять, можно ли просто переименовать объект или придется сначала копировать его.",
+  "source": "docs-python.ru, «Функция move() модуля shutil в Python», раздел «Коротко»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-move-modulja-shutil/"
+ },
+ {
+  "id": "F50",
+  "text": "Рекурсивно удаляет содержимое папки/каталога. Пример: import shutil shutil.rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None) — path - каталог удаления, — ignore_errors - игнорирование ошибок во время удаления, — onerror=None - обработчик ошибок, возникающих в процессе удаления (будет удален в Python 3.14.), — onexc=None - обработчик ошибок, возникающих в процессе удаления (добавлено в Python 3.12), — dir_fd=None - необязательный дескриптор (добавлен в Python 3.11). — None",
+  "source": "docs-python.ru, «Функция rmtree() модуля shutil в Python», раздел «Рекурсивно удаляет содержимое папки/каталога»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-rmtree-modulja-shutil/"
+ },
+ {
+  "id": "F51",
+  "text": "Функция rmtree() модуля shutil рекурсивно удаляет все дерево каталогов. Путь path должен указывать на каталог, но не символическую ссылку на каталог. Если значение ignore_errors равно true, то ошибки, возникающие в результате неудачного удаления, будут проигнорированы; если значение false или опущено, такие ошибки обрабатываются путем вызова обработчика, указанного onexc или onerror, или, если оба опущены, то исключения передаются вызывающей стороне. Если ignore_errors=True, то возникшие ошибки в результате неудачного удаления, будут игнорироваться. Если False или пропущено, такие ошибки обрабатываются путем вызова обработчика, указанного в аргументах onexc ИЛИ onerror, или, если оба опущены, исключения передаются вызывающей стороне.",
+  "source": "docs-python.ru, «Функция rmtree() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-rmtree-modulja-shutil/"
+ },
+ {
+  "id": "F52",
+  "text": "Изменено в Python 3.13: shutil.rmtree() теперь игнорирует исключения FileNotFoundError для всех путей, кроме пути верхнего уровня. Исключения, отличные от OSError и подклассов OSError, теперь всегда передаются вызывающей стороне. Атрибут функции rmtree.avoids_symlink_attacks указывает, предоставляет ли текущая платформа и реализация версию rmtree(), устойчивую к атакам по символическим ссылкам. В настоящее время это верно только для платформ, поддерживающих функции доступа к каталогам на основе файлового дескриптора fd. Пример: >>> import shutil >>> shutil.rmtree.avoids_symlink_attacks True",
+  "source": "docs-python.ru, «Функция rmtree() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-rmtree-modulja-shutil/"
+ },
+ {
+  "id": "F53",
+  "text": "Функция для выборочного копирования файлов из каталога. Пример: import shutil shutil.ignore_patterns(*patterns) — *patterns - шаблоны типа glob.glob(). — функция игнорирования. Фабричная функция ignore_patterns() модуля shutil создает функцию, которая позволяет выборочно копировать файлы из каталогов. Функцию shutil.ignore_patterns() можно использовать в качестве вызываемого объекта для аргумента ignore функции shutil.copytree(). Файлы и каталоги пропускаются в соответствии с одним из предоставленных шаблонов *patterns типа glob.glob().",
+  "source": "docs-python.ru, «Функция ignore_patterns() модуля shutil в Python»: https://docs-python.ru/standart-library/modul-shutil-python/funktsija-ignore-patterns-modulja-shutil/"
+ },
+ {
+  "id": "F54",
+  "text": "Распаковывает архив средствами модуля shutil. Пример: import shutil shutil.unpack_archive(filename[, extract_dir[, format[, filter]]]) — filename - полный путь к архиву; — extract_dir - имя целевого каталога, в который распаковывается архив; — format - формат архива: один из “zip”, “tar”, “gztar”, “bztar” или “xztar”; — filter - фильтры извлечения для файлов tar рекомендуется установить значение 'data'.",
+  "source": "docs-python.ru, «Функция unpack_archive() модуля shutil в Python», раздел «Распаковывает архив средствами модуля shutil»: https://docs-python.ru/standart-library/modul-shutil-python/funktsiia-unpack-archive/"
+ },
+ {
+  "id": "F55",
+  "text": "Функция mkdtemp() модуля tempfile создает временный каталог наиболее безопасным способом и возвращает абсолютный путь к новому каталогу. При создании каталога отсутствуют условия гонки. Каталог доступен для чтения, записи и поиска только под идентификатором пользователя userID его создавшим. Пользователь, вызвавший tempfile.mkdtemp() отвечает за удаление временного каталога и его содержимого после завершения работы с ним. Невыполнение этого требования может привести к тому, что в системе останутся ненужные каталоги. Для рекурсивного удаления временного каталога и его содержимого можно использовать функцию shutil.rmtree(). Аргументы prefix, suffix и dir имеют такое же значение как и для функции tempfile.mkstemp().",
+  "source": "docs-python.ru, «Функция mkdtemp() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-mkdtemp-modulja-tempfile/"
+ },
+ {
+  "id": "F56",
+  "text": "Вызывает событие аудита tempfile.mkdtemp с аргументом fullpath. Изменено в Python 3.12: В Windows tempfile.mkdtemp() теперь использует по умолчанию mode='0o700', в следствие чего ограничивает доступ к новому каталогу из-за изменений в os.mkdir(). Чтобы создать уникальную временную папку в Python, можно использовать функцию tempfile.mkdtemp() из модуля tempfile. Эта функция создает временный каталог и возвращает его путь. Пример: >>> import tempfile >>> tmp = tempfile.mkdtemp() >>> tmp '/tmp/tmp5fa_wq5a' >>> os.path.isdir(tmp) True В этом примере tempfile.mkdtemp вызывается без каких-либо аргументов, что создает временный каталог в расположении по умолчанию. Путь к временному каталогу сохраняется в переменной tmp и затем выводится.",
+  "source": "docs-python.ru, «Функция mkdtemp() модуля tempfile в Python», раздел «Пример использования tempfile.mkdtemp()»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-mkdtemp-modulja-tempfile/"
+ },
+ {
+  "id": "F57",
+  "text": "В отличие от функции tempfile.TemporaryFile(), пользователь функции tempfile.mkstemp() отвечает за удаление временного файла после его закрытия. Если аргумент suffix не равен None, то имя временного файла заканчивается указанным суффиксом, иначе суффикса не будет. Функция tempfile.mkstemp() не ставит точку между именем файла и суффиксом. Если это нужно, то поставьте точку в начале суффикса, например '.txt'. Если аргумент prefix не равен None, то имя временного файла начинается с указанного префикса. В противном случае используется префикс по умолчанию. По умолчанию возвращается значение tempfile.gettempprefix() или tempfile.gettempprefixb(), в зависимости от ситуации.",
+  "source": "docs-python.ru, «Функция mkstemp() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-mkstemp-modulja-tempfile/"
+ },
+ {
+  "id": "F58",
+  "text": "Аргумент text указывает открывать файл в двоичном режиме (по умолчанию) или в текстовом режиме, если text=True. На некоторых платформах это не имеет значения. Функция tempfile.mkstemp() возвращает кортеж, содержащий дескриптор уровня операционной системы, в открытый файл как было бы возвращено функцией os.open() и абсолютный путь к этому файлу в указанном порядке. Вызывает событие аудита tempfile.mkstemp с аргументом fullpath.",
+  "source": "docs-python.ru, «Функция mkstemp() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-mkstemp-modulja-tempfile/"
+ },
+ {
+  "id": "F59",
+  "text": "Функция NamedTemporaryFile() модуля tempfile работает точно так же, как и tempfile.TemporaryFile(), за исключением следующих отличий: — Функция tempfile.NamedTemporaryFile() возвращает файл, который гарантированно имеет видимое имя в файловой системе. — Для управления именованным файлом он расширяет параметры tempfile.TemporaryFile() аргументами delete и delete_on_close (добавлен в Python 3.12), которые определяют, должен ли и каким образом указанный файл автоматически удаляться.",
+  "source": "docs-python.ru, «Функция NamedTemporaryFile() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-namedtemporaryfile-modulja-tempfile/"
+ },
+ {
+  "id": "F60",
+  "text": "Если оба аргумента delete и delete_on_close установлены в True (по умолчанию), то файл удаляется, как только он закрывается. Если delete=True, а delete_on_close=False, то файл удаляется только при выходе из контекстного менеджера или же при финализации файлового объекта file_obj.__del__(). В этом случае удаление не всегда гарантируется. Если delete=False, то значение аргумента delete_on_close игнорируется.",
+  "source": "docs-python.ru, «Функция NamedTemporaryFile() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-namedtemporaryfile-modulja-tempfile/"
+ },
+ {
+  "id": "F61",
+  "text": "Функция TemporaryDirectory() модуля tempfile надежно создает временный каталог, используя те же правила, что и tempfile.mkdtemp(). Полученный объект можно использовать как менеджер контекста. После завершения оператора with или уничтожения объекта временного каталога, временный каталог и все его содержимое удаляются из файловой системы. Имя каталога может быть получено из атрибута name возвращаемого объекта. Когда возвращенный объект используется в качестве менеджера контекста, то имя будет назначено цели предложения as в операторе with.",
+  "source": "docs-python.ru, «Функция TemporaryDirectory() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-temporarydirectory-modulja-tempfile/"
+ },
+ {
+  "id": "F62",
+  "text": "Каталог можно явно очистить, вызвав метод TemporaryDirectory.cleanup(). Если аргумент ignore_cleanup_errors=True (добавлено в Python 3.10), то любые необработанные исключения во время явной или неявной очистки (например, PermissionError удаление открытых файлов в Windows) будут проигнорированы, а остальные удаляемые элементы будут удалены ”наилучшим образом\". В противном случае будут возникать ошибки при любом выполнении очистки контекста (вызове TemporaryDirectory.cleanup(), выходе из диспетчера контекста, при сборе мусора или во время завершения работы интерпретатора).",
+  "source": "docs-python.ru, «Функция TemporaryDirectory() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-temporarydirectory-modulja-tempfile/"
+ },
+ {
+  "id": "F63",
+  "text": "Класс TemporaryFile() модуля tempfile возвращает файлоподобный объект, который можно использовать как область временного хранения. Файл создан надежно, используя те же правила, что и низкоуровневая функция tempfile.mkstemp(). Он будет уничтожен, как только будет закрыт, включая неявное закрытие при сборке мусора. Функция создает файл и на платформах, где это возможно, немедленно отменяет связь с ним. Это делает невозможным для другой программы найти или открыть файл, поскольку в таблице файловой системы не остается на него ссылки. Ваш код не должен полагаться на имя временного файла, созданного с помощью этой функции.",
+  "source": "docs-python.ru, «Класс TemporaryFile() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/klass-temporaryfile-modulja-tempfile/"
+ },
+ {
+  "id": "F64",
+  "text": "Функция SpooledTemporaryFile() модуля tempfile возвращает файлоподобный объект, который может использоваться в операторе with, как обычный файл. Работает точно так же, как и tempfile.TemporaryFile(), за исключением того, что данные помещаются в буфер до тех пор, пока размер файла не превысит max_size или пока не будет вызван метод файла fileno(), после чего содержимое записывается на диск и работа продолжается как с tempfile.TemporaryFile().",
+  "source": "docs-python.ru, «Функция SpooledTemporaryFile() модуля tempfile в Python»: https://docs-python.ru/standart-library/modul-tempfile-python/funktsija-spooledtemporaryfile-modulja-tempfile/"
+ },
+ {
+  "id": "F65",
+  "text": "Общие манипуляции с путями файловой системы. Модуль os.path реализует некоторые полезные функции для манипулирования путями файловой системы. Параметры пути могут быть переданы в виде строк или байтов. Приложениям рекомендуется представлять имена файлов в виде (Unicode) символьных строк. К сожалению, некоторые имена файлов могут не представляться в виде строк в Unix, поэтому приложения, которым необходимо поддерживать произвольные имена файлов в Unix, должны использовать байтовые объекты для представления имен путей. И наоборот, использование байтовых объектов не может представлять все имена файлов в Windows в стандартной кодировке mbcs, поэтому приложениям Windows следует использовать строковые объекты для доступа ко всем файлам.",
+  "source": "docs-python.ru, «Модуль os.path в Python, операции с путями ОС», раздел «Общие манипуляции с путями файловой системы»: https://docs-python.ru/standart-library/modul-os-path-python/"
+ },
+ {
+  "id": "F66",
+  "text": "Общие манипуляции с путями файловой системы. Для чтения или записи файлов смотрите встроенную функцию open(), а для доступа к файловой системе - модуль os. В отличие от консоли Unix, Python не выполняет автоматическое расширение пути до абсолютного, если путь указан с пользовательскими символами '~' и '~user' . Такие функции, как os.path.expanduser() и os.path.expandvars() должны вызываться явным образом. Смотрите модуль glob, который ищет все пути, соответствующие указанному шаблону, в соответствии с правилами, используемыми оболочкой Unix.",
+  "source": "docs-python.ru, «Модуль os.path в Python, операции с путями ОС», раздел «Общие манипуляции с путями файловой системы»: https://docs-python.ru/standart-library/modul-os-path-python/"
+ },
+ {
+  "id": "F67",
+  "text": "Проверить существование пути в файловой системе. Пример: import os.path os.path.exists(path) os.path.lexists(path) — path - путь в файловой системе. — bool - True, если путь существует. Функция exists() модуля os.path возвращает True, если аргумент path ссылается на существующий путь в файловой системе или дескриптор открытого файла. Возвращает False для неработающих символических ссылок. На некоторых платформах функция os.path.exists() может возвращать False если у пользователя нет разрешения просматривать файл по пути path, что равно запрету на выполнение функции os.stat(). В этом случае можно попробовать использовать функцию os.path.lexists().",
+  "source": "docs-python.ru, «Функция exists() и lexists() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-exists-modulja-os-path/"
+ },
+ {
+  "id": "F68",
+  "text": "Функция lexists() эквивалентна os.path.exists() на платформах, не поддерживающих функцию os.lstat(). Функция lexists() возвращает True, если аргумент path ссылается на существующий путь. Внимание! Она возвращает True для неработающих символических ссылок. Аргумент path может принимать байтовые или текстовые строки. Результатом будет является переданный тип. Функция os.path.exists() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath.",
+  "source": "docs-python.ru, «Функция exists() и lexists() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-exists-modulja-os-path/"
+ },
+ {
+  "id": "F69",
+  "text": "Проверить наличие каталога/директории. Пример: import os.path os.path.isdir(path) — path - путь к каталогу. — bool - True если каталог существует. Функция isdir() модуля os.path возвращает True если путь path существует и является каталогом, False в противном случае. Данная функция переходит по символическим ссылкам, поэтому обе функции os.path.islink() и os.path.isdir() могут вернуть True для одного и того же пути. Аргумент path может принимать байтовые или текстовые строки. Функция os.path.isdir() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath. Пример: >>> import os.path >>> os.path.isdir('/home/User/Documents/file.txt') False >>> os.path.isdir('/home/User/Documents') True",
+  "source": "docs-python.ru, «Функция isdir() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-isdir-modulja-os-path/"
+ },
+ {
+  "id": "F70",
+  "text": "Проверить наличие файла. Пример: import os.path os.path.isfile(path) — path - путь к файлу. — bool - True если файл существует. Функция isfile() модуля os.path возвращает True если путь path существует и является обычным файлом, False в противном случае. Данная функция переходит по символическим ссылкам, поэтому обе функции os.path.islink() и os.path.isfile() могут вернуть True для одного и того же пути. Аргумент path может принимать байтовые или текстовые строки. Функция os.path.isfile() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath. Пример: >>> import os.path >>> os.path.isfile('/home/User/Documents/file.txt') True >>> os.path.isfile('/home/User/Documents') False",
+  "source": "docs-python.ru, «Функция isfile() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-isfile-modulja-os-path/"
+ },
+ {
+  "id": "F71",
+  "text": "Получить абсолютный путь файла или каталога. Пример: import os.path os.path.abspath(path) — path - путь к файлу или каталогу. — абсолютный путь. Функция abspath() модуля os.path вернет нормализованную абсолютную версию пути. На большинстве платформ это эквивалентно вызову функции os.path.normpath() следующим образом: os.path.normpath(join(os.getcwd(),path)). Аргумент path может принимать байтовые или текстовые строки. Результатом будет является переданный тип. Функция os.path.abspath() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath. Пример: >>> import os.path >>> os.path.abspath('file.txt') '/home/docs-python/file.txt'",
+  "source": "docs-python.ru, «Функция abspath() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-abspath-modulja-os-path/"
+ },
+ {
+  "id": "F72",
+  "text": "Получить базовое имя файла или каталога. Пример: import os.path os.path.basename(path) — path - путь к файлу или каталогу. — базовое имя пути. Функция basename() модуля os.path возвращает базовое имя пути. Это второй элемент пары, возвращаемый путем передачи пути к функции os.path.split(). Аргумент path может принимать байтовые или текстовые строки. Результатом будет является переданный тип. Функция os.path.basename() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath. Обратите внимание, что результат этой функции отличается от программы Unix basename, согласно которой basename для '/foo/bar/' возвращает 'bar'. Функция os.path.basename() возвращает пустую строку \".",
+  "source": "docs-python.ru, «Функция basename() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-basename-modulja-os-path/"
+ },
+ {
+  "id": "F73",
+  "text": "Получить размер файла в байтах. Пример: import os.path os.path.getsize(path) — path - путь к файлу или каталогу. — int - размер файла в байтах. Функция getsize() модуля os.path возвращает размер файла в байтах, указанного в path. Если path не существует или недоступен, то поднимается исключение OSError. Аргумент path может принимать байтовые или текстовые строки. Функция os.path.getsize() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath. Пример: >>> import os.path >>> os.path.getsize('/home/docs-python/os.path.txt') 11828 >>> os.path.getsize(b'/home/docs-python/os.path.txt') 11828 >>> os.path.getsize('/home/docs-python') 4096",
+  "source": "docs-python.ru, «Функция getsize() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-getsize-modulja-os-path/"
+ },
+ {
+  "id": "F74",
+  "text": "Заменить компонент '~' или '~user' домашним каталогом. Пример: import os.path os.path.expanduser(path) — path - путь к файлу или каталогу. — путь с домашним каталогом пользователя. Функция expanduser() модуля os.path возвращает аргумент с начальным компонентом пути '~' или '~user', замененным домашним каталогом этого пользователя. Если расширение пути завершается неудачно или путь не начинается с тильды '~', то путь возвращается без изменений. Аргумент path может принимать байтовые или текстовые строки. Результатом будет является передаваемый тип. Функция os.path.expanduser() может принимать объект, представляющий путь к файловой системе, например такой как pathlib.PurePath.",
+  "source": "docs-python.ru, «Функция expanduser() модуля os.path в Python»: https://docs-python.ru/standart-library/modul-os-path-python/funktsija-expanduser-modulja-os-path/"
+ },
+ {
+  "id": "F75",
+  "text": "— Примеры использования: Модуль glob находит все пути, соответствующие указанному шаблону, в соответствии с правилами, используемыми оболочкой Unix. Результаты возвращаются в произвольном порядке. Расширение переменных пути при указании тильды ~/path не выполняется, но символы '*','?' и диапазоны символов, такие как [a-z0-9], будут работать правильно. Это делается с помощью согласованных функций os.scandir() и fnmatch.fnmatch(), а не путем фактического вызова оболочки. Обратите внимание, что в отличие от fnmatch.fnmatch(), модуль glob рассматривает имена файлов, начинающиеся с точки '.', как особые случаи.",
+  "source": "docs-python.ru, «Модуль glob в Python, поиск файлов по шаблонам»: https://docs-python.ru/standart-library/modul-glob-python/"
+ },
+ {
+  "id": "F76",
+  "text": "— Для расширения переменных пути при указании тильды ~ используйте функцию os.path.expanduser() и os.path.expandvars(). — Для буквального совпадения метасимволов заключите их в скобки. Например [?] Соответствует символу ?. Смотрите также модуль pathlib, который предлагает высокоуровневые объекты пути. Рассмотрим каталог, содержащий следующие файлы: 1.gif, 2.txt, card.gif и вложенный каталог sub, который содержит только файл 3.txt. Функция glob.glob() даст следующие результаты. Обратите внимание, как сохраняются любые ведущие компоненты пути.",
+  "source": "docs-python.ru, «Модуль glob в Python, поиск файлов по шаблонам»: https://docs-python.ru/standart-library/modul-glob-python/"
+ },
+ {
+  "id": "F77",
+  "text": "Пример: >>> import glob >>> glob.glob('./[0-9].*') ['./1.gif', './2.txt'] >>> glob.glob('*.gif') ['1.gif', 'card.gif'] >>> glob.glob('?.gif') ['1.gif'] >>> glob.glob('**/*.txt', recursive=True) ['2.txt', 'sub/3.txt'] >>> glob.glob('./**/', recursive=True) ['./', './sub/'] Если каталог содержит файлы, начинающиеся с точки '.', то они не будут сопоставлены по умолчанию. Например, рассмотрим каталог, содержащий card.gif и .card.gif: Пример: >>> import glob >>> glob.glob('*.gif') ['card.gif'] >>> glob.glob('.c*') ['.card.gif']",
+  "source": "docs-python.ru, «Модуль glob в Python, поиск файлов по шаблонам»: https://docs-python.ru/standart-library/modul-glob-python/"
+ }
+]
