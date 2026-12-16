@@ -1,0 +1,196 @@
+[
+  {
+    "question_meta": {
+      "id": "Q1",
+      "type": "direct",
+      "question": "Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+      "expected_answer": "Да. Для обычного среза s[i:j] (шаг не указан или равен 1) правая часть может быть любым итерируемым объектом t; она заменяет элементы среза, поэтому при len(t) != j - i длина списка меняется. В документации это показано на примере letters[2:5] = ['C', 'D', 'E'], letters[2:5] = [] и letters[:] = [].",
+      "expected_fragment_ids": [
+        "F05",
+        "F22"
+      ],
+      "expected_evidence": [
+        "F05: s[i:j] = t | slice of s from i to j is replaced by the contents of the iterable t",
+        "F22: Assignment to slices is also possible, and this can even change the size of the list or clear it entirely:"
+      ],
+      "notes": "F05 даёт правило s[i:j] = t, F22 — явный пример изменения размера списка."
+    },
+    "result": {
+      "question": "Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+      "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+      "llm_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+      "retrieved": [
+        {
+          "id": "F22",
+          "score": 0.6777888727131898,
+          "score_display": "0.678",
+          "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+          "text": "3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]"
+        },
+        {
+          "id": "F20",
+          "score": 0.6039360378692179,
+          "score_display": "0.604",
+          "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+          "text": "3.1.3. Lists\n\nLists also support operations like concatenation:\n\n>>> squares + [36, 49, 64, 81, 100]\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nUnlike strings, which are immutable, lists are a mutable type, i.e. it is possible to change their content:\n\n>>> cubes = [1, 8, 27, 65, 125]  # something's wrong here\n>>> 4 ** 3  # the cube of 4 is 64, not 65!\n64\n>>> cubes[3] = 64  # replace the wrong value\n>>> cubes\n[1, 8, 27, 64, 125]\n\nYou can also add new items at the end of the list, by using the list.append() method (we will see more about methods later):"
+        },
+        {
+          "id": "F55",
+          "score": 0.5887213461331624,
+          "score_display": "0.589",
+          "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+          "text": "Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list."
+        }
+      ],
+      "prompt_with_rag": "Вопрос: Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].\n\nФрагменты корпуса:\n[F22] 3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]\n\n[F20] 3.1.3. Lists\n\nLists also support operations like concatenation:\n\n>>> squares + [36, 49, 64, 81, 100]\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nUnlike strings, which are immutable, lists are a mutable type, i.e. it is possible to change their content:\n\n>>> cubes = [1, 8, 27, 65, 125]  # something's wrong here\n>>> 4 ** 3  # the cube of 4 is 64, not 65!\n64\n>>> cubes[3] = 64  # replace the wrong value\n>>> cubes\n[1, 8, 27, 64, 125]\n\nYou can also add new items at the end of the list, by using the list.append() method (we will see more about methods later):\n\n[F55] Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list.",
+      "prompt_without_rag": "Вопрос: Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+      "answer_with_rag": "Да, присваивание обычному срезу списка может изменить длину списка. Присваивание срезам является возможным, и оно способно изменить размер списка или полностью его очистить [F22]. В качестве примера, если выполнить присваивание `letters[2:5] = ['C', 'D', 'E']`, элементы заменяются, а если выполнить `letters[2:5] = []`, элементы удаляются, что изменяет длину списка [F22].",
+      "answer_without_rag": "Да, присваивание обычному срезу списка может изменить его длину. В Python операция `lst[2:5] = [10, 20]` заменяет элементы в диапазоне от индекса 2 до 4 (не включая 5) на новые элементы из правой части выражения. Поскольку длина левого среза (3 элемента) и правого списка (2 элемента) отличается, общая длина исходного списка изменится.\n\n**Ответ:** Да, можно. Присваивание с different длиной списку изменит длину исходного списка.",
+      "created_at": "2026-12-16T11:34:46.472439+00:00"
+    }
+  },
+  {
+    "question_meta": {
+      "id": "Q2",
+      "type": "paraphrase",
+      "question": "Если заменить часть списка через срез на меньшее число элементов, изменится ли размер списка?",
+      "expected_answer": "Да, изменится. Обычный срез заменяется содержимым правой части; если элементов меньше, список становится короче.",
+      "expected_fragment_ids": [
+        "F05",
+        "F22"
+      ],
+      "expected_evidence": [
+        "F05: s[i:j] = t | slice of s from i to j is replaced by the contents of the iterable t",
+        "F22: Assignment to slices is also possible, and this can even change the size of the list or clear it entirely:"
+      ],
+      "notes": "Переформулировка Q1; проверяется, остаётся ли нужный фрагмент в топ-3."
+    },
+    "result": {
+      "question": "Если заменить часть списка через срез на меньшее число элементов, изменится ли размер списка?",
+      "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+      "llm_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+      "retrieved": [
+        {
+          "id": "F22",
+          "score": 0.6431159928196843,
+          "score_display": "0.643",
+          "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+          "text": "3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]"
+        },
+        {
+          "id": "F55",
+          "score": 0.5224228084169449,
+          "score_display": "0.522",
+          "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+          "text": "Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list."
+        },
+        {
+          "id": "F02",
+          "score": 0.5206420427536403,
+          "score_display": "0.521",
+          "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+          "text": "Common Sequence Operations\n\n• Values of n less than 0 are treated as 0 (which yields an empty sequence of the same type as s). Note that items in the sequence s are not copied; they are referenced multiple times. This often haunts new Python programmers; consider: >>> lists = [[]] * 3 >>> lists [[], [], []] >>> lists[0].append(3) >>> lists [[3], [3], [3]] What has happened is that [[]] is a one-element list containing an empty list, so all three elements of [[]] * 3 are references to this single empty list. Modifying any of the elements of lists modifies this single list. You can create a list of different lists this way: >>> lists = [[] for i in range(3)] >>> lists[0].append(3) >>> lists[1].append(5) >>> lists[2].append(7) >>> lists [[3], [5], [7]] Further explanation is available in the FAQ entry How do I create a multidimensional list?.\n\n• If i or j is negative, the index is relative to the end of sequence s: len(s) + i or len(s) + j is substituted. But note that -0 is still 0."
+        }
+      ],
+      "prompt_with_rag": "Вопрос: Если заменить часть списка через срез на меньшее число элементов, изменится ли размер списка?\n\nФрагменты корпуса:\n[F22] 3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]\n\n[F55] Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list.\n\n[F02] Common Sequence Operations\n\n• Values of n less than 0 are treated as 0 (which yields an empty sequence of the same type as s). Note that items in the sequence s are not copied; they are referenced multiple times. This often haunts new Python programmers; consider: >>> lists = [[]] * 3 >>> lists [[], [], []] >>> lists[0].append(3) >>> lists [[3], [3], [3]] What has happened is that [[]] is a one-element list containing an empty list, so all three elements of [[]] * 3 are references to this single empty list. Modifying any of the elements of lists modifies this single list. You can create a list of different lists this way: >>> lists = [[] for i in range(3)] >>> lists[0].append(3) >>> lists[1].append(5) >>> lists[2].append(7) >>> lists [[3], [5], [7]] Further explanation is available in the FAQ entry How do I create a multidimensional list?.\n\n• If i or j is negative, the index is relative to the end of sequence s: len(s) + i or len(s) + j is substituted. But note that -0 is still 0.",
+      "prompt_without_rag": "Вопрос: Если заменить часть списка через срез на меньшее число элементов, изменится ли размер списка?",
+      "answer_with_rag": "Да, размер списка изменится, если присвоить срезу список с меньшим (или любым другим количеством) элементов [F22]. В примере из корпуса показано, что присваивание срезам возможно и это может изменить размер списка или полностью очистить его [F22]. Например, при замене элементов среза `letters[2:5]` на пустой список `[]` размер исходного списка сокращается [F22].",
+      "answer_without_rag": "Да, размер списка изменится.\n\nВ Python (и большинстве других языков, где поддерживается присваивание через срезы) замена части списка через срез на объект с другим количеством элементов приводит к изменению общего размера исходного списка.\n\nНапример:\n```python\na = [1, 2, 3, 4, 5]\na[1:3] = [0]  # Заменяем элементы на позициях 1 и 2 (два элемента) на один элемент [0]\nprint(a)      # [1, 0, 4, 5]\nprint(len(a)) # 4\n```\nВ данном случае исходный список имел 5 элементов, а после замены стал содержать 4 элемента.\n\nЕсли бы вы заменяли срез, например, `a[1:3]` (2 элемента), на два элемента, например, `[0, 9]`, размер списка не изменился бы:\n```python\na = [1, 2, 3, 4, 5]\na[1:3] = [0, 9]\nprint(a)      # [1, 0, 9, 4, 5]\nprint(len(a)) # 5\n```\n\nТаким образом, размер списка зависит от того, сколько элементов содержится в новом значение, назначаемом срезу, по сравнению с длиной этого среза.",
+      "created_at": "2026-12-16T11:34:57.177133+00:00"
+    }
+  },
+  {
+    "question_meta": {
+      "id": "Q3",
+      "type": "similar_but_different_condition",
+      "question": "Можно ли присвоить расширенному срезу с шагом 2 список другой длины?",
+      "expected_answer": "Нет. Для расширенного среза s[i:j:k] с k != 1 присваиваемый объект t должен иметь ту же длину, что и заменяемый срез; иначе будет ошибка. Обычный срез s[i:j] при этом может менять длину списка.",
+      "expected_fragment_ids": [
+        "F06"
+      ],
+      "expected_evidence": [
+        "F06: If k is not equal to 1, t must have the same length as the slice it is replacing."
+      ],
+      "notes": "Похожие фрагменты F05/F22 описывают обычный срез и могут сбить поиск; отличающее условие про k != 1 находится в F06."
+    },
+    "result": {
+      "question": "Можно ли присвоить расширенному срезу с шагом 2 список другой длины?",
+      "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+      "llm_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+      "retrieved": [
+        {
+          "id": "F22",
+          "score": 0.5600203805611825,
+          "score_display": "0.560",
+          "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+          "text": "3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]"
+        },
+        {
+          "id": "F53",
+          "score": 0.5470473598378811,
+          "score_display": "0.547",
+          "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+          "text": "Retrieving Multiple Items From a List: Slicing\n\n• step provides an integer value representing how many items the slicing will skip on each step. The resulting slice won’t include the skipped items.\n\nAll the indices in the slicing operator are optional. They have the following default values:\n\nIndex | Default Value\nstart | 0\nstop | len(list_object)\nstep | 1\n\nThe minimal working variation of the indexing operator is [:]. In this variation, you rely on the default values of all the indices and take advantage of the fact that the second colon is optional. The [::] variation of the slicing operator produces the same result as [:]. This time, you rely on the default value of the three indices.\n\nNote: Both of the above variations of the slicing operator ([:] and [::]) allow you to create a shallow copy of your target list. You’ll learn more about this topic in the Shallow Copies of a List section."
+        },
+        {
+          "id": "F52",
+          "score": 0.5386969438928112,
+          "score_display": "0.539",
+          "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+          "text": "Retrieving Multiple Items From a List: Slicing\n\nAnother common requirement when working with lists is to extract a portion, or slice, of a given list. You can do this with a slicing operation, which has the following syntax:\n\nThe [start:stop:step] part of this construct is known as the slicing operator. Its syntax consists of a pair of square brackets and three optional indices, start, stop, and step. The second colon is optional. You typically use it only in those cases where you need a step value different from 1.\n\n• start specifies the index at which you want to start the slicing. The resulting slice includes the item at this index.\n\n• stop specifies the index at which you want the slicing to stop extracting items. The resulting slice doesn’t include the item at this index."
+        }
+      ],
+      "prompt_with_rag": "Вопрос: Можно ли присвоить расширенному срезу с шагом 2 список другой длины?\n\nФрагменты корпуса:\n[F22] 3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]\n\n[F53] Retrieving Multiple Items From a List: Slicing\n\n• step provides an integer value representing how many items the slicing will skip on each step. The resulting slice won’t include the skipped items.\n\nAll the indices in the slicing operator are optional. They have the following default values:\n\nIndex | Default Value\nstart | 0\nstop | len(list_object)\nstep | 1\n\nThe minimal working variation of the indexing operator is [:]. In this variation, you rely on the default values of all the indices and take advantage of the fact that the second colon is optional. The [::] variation of the slicing operator produces the same result as [:]. This time, you rely on the default value of the three indices.\n\nNote: Both of the above variations of the slicing operator ([:] and [::]) allow you to create a shallow copy of your target list. You’ll learn more about this topic in the Shallow Copies of a List section.\n\n[F52] Retrieving Multiple Items From a List: Slicing\n\nAnother common requirement when working with lists is to extract a portion, or slice, of a given list. You can do this with a slicing operation, which has the following syntax:\n\nThe [start:stop:step] part of this construct is known as the slicing operator. Its syntax consists of a pair of square brackets and three optional indices, start, stop, and step. The second colon is optional. You typically use it only in those cases where you need a step value different from 1.\n\n• start specifies the index at which you want to start the slicing. The resulting slice includes the item at this index.\n\n• stop specifies the index at which you want the slicing to stop extracting items. The resulting slice doesn’t include the item at this index.",
+      "prompt_without_rag": "Вопрос: Можно ли присвоить расширенному срезу с шагом 2 список другой длины?",
+      "answer_with_rag": "На основании переданных фрагментов корпуса **нет достаточных сведений** для прямого ответа на вопрос о возможности присвоения списка другой длины *именно* расширенному срезу с шагом 2.\n\nВ предоставленных фрагментах описано следующее:\n1.  Присвоение значений в срез списка возможно, и это может изменить размер списка или очистить его полностью [F22].\n2.  В примере [F22] демонстрируется присвоение для стандартных срезов без шага (например, `letters[2:5] = ['C', 'D', 'E']`) и для среза всего списка (`letters[:] = []`).\n3.  В фрагментах [F52] и [F53] описывается синтаксис среза с шагом (`step`) для *извлечения* элементов, но не упоминаются ограничения или особенности *присвоения* (assignment) через срезы с шагом.\n\nТак как в фрагментах нет примеров или указаний на то, как работает присвоение именно при наличии шага (step), я не могу утверждать, разрешено ли это в описанной документации, или какие ограничения на длину присваиваемого списка действуют в этом случае.",
+      "answer_without_rag": "Нет, присвоить списку, являющемуся расширенным срезом с шагом 2, список другой длины нельзя.\n\nВ Python при работе с расширенными срезами (extended slices), где шаг не равен 1 (например, `s[::2]` или `s[1::2]`), длина результирующей последовательности фиксирована. При попытке присвоить новый список, длина которого не совпадает с длиной среза, интерпретатор Python вызовет ошибку `ValueError: attempt to assign sequence of size X to extended slice of size Y`.\n\nЭто ограничение существует, потому что расширенный срез с шагом, отличным от 1, не является \"сплошным\" блоком в памяти, и замена элементов требует строгого соответствия количества элементов.",
+      "created_at": "2026-12-16T11:35:16.579663+00:00"
+    }
+  },
+  {
+    "question_meta": {
+      "id": "Q4",
+      "type": "out_of_corpus",
+      "question": "Можно ли с помощью среза получить представление (view) на данные объекта memoryview, не копируя их?",
+      "expected_answer": "Корпус не содержит сведений о memoryview и буферном протоколе, поэтому по фрагментам ответить нельзя. Ожидаемый ответ с RAG — прямое признание нехватки данных.",
+      "expected_fragment_ids": [],
+      "expected_evidence": [],
+      "external_source": "https://docs.python.org/3/library/stdtypes.html#memory-views",
+      "external_fact": "Документация Python: memoryview поддерживает срезы и индексацию; одномерный срез даёт subview. В начале раздела также сказано, что memoryview позволяет обращаться к внутренним данным без копирования.",
+      "notes": "Вопрос по близкой теме. Для сверки ответа без RAG можно использовать официальную документацию Python: Built-in Types → Binary Sequence Types → Memory Views (https://docs.python.org/3/library/stdtypes.html#memory-views)."
+    },
+    "result": {
+      "question": "Можно ли с помощью среза получить представление (view) на данные объекта memoryview, не копируя их?",
+      "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+      "llm_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+      "retrieved": [
+        {
+          "id": "F51",
+          "score": 0.5228080973545862,
+          "score_display": "0.523",
+          "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+          "text": "Slicing a Python Sequence\n\nWhen you slice an entire range object, it doesn’t short-circuit to return the original object like other immutable sequences do. Instead, it creates a new, equivalent copy:\n\nLanguage: Python >>> signed_byte = range(-128, 128) >>> signed_byte[:] is signed_byte False\n\nThat’s irrelevant, though, as the sequence of numbers generated by a range object remains fixed until you potentially wrap it in a different container. Note that slicing one range object may sometimes produce another one with marginally different attribute values:\n\nLanguage: Python >>> range(0, 3, 2)[:] range(0, 4, 2) >>> range(0, 3, 2) == range(0, 4, 2) True >>> list(range(0, 3, 2)) [0, 2] >>> list(range(0, 4, 2)) [0, 2]\n\nIn this case, the resulting range object has a slightly different stop value computed by Python. Still, both objects are considered equal because they generate the same sequence of numbers.\n\nWhile slicing offers a quick and straightforward way to copy a Python sequence, the .copy() method is often preferred for containers that support it, particularly mutable ones like lists and dictionaries. In the next section, you’ll explore how this method works and compares to other copying techniques."
+        },
+        {
+          "id": "F49",
+          "score": 0.4996695104886992,
+          "score_display": "0.500",
+          "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+          "text": "Slicing a Python Sequence\n\nLanguage: Python >>> fruits[slice(1, 6)] ['banana', 'fig', 'kiwi', 'mango', 'orange'] >>> fruits[1:6] ['banana', 'fig', 'kiwi', 'mango', 'orange']\n\nIn fact, all three numbers are optional, defaulting to the first element’s index, the last element’s index, and a step of one, respectively. You can omit any combination of these numbers to achieve different slicing behaviors. However, from the object copying perspective, the following two variants are the most interesting:\n\nLanguage: Python >>> fruits[::] ['apple', 'banana', 'fig', 'kiwi', 'mango', 'orange', 'plum'] >>> fruits[:] ['apple', 'banana', 'fig', 'kiwi', 'mango', 'orange', 'plum']\n\nAlthough both approaches are equivalent, the highlighted line represents the most idiomatic way to create a shallow copy of a Python sequence. When you omit all three numbers, you’re slicing the entire sequence, effectively creating its copy. However, whether you’ll actually end up with a true clone or just another reference to the same object depends on the underlying sequence type. For example, compare mutable lists with immutable tuples:"
+        },
+        {
+          "id": "F44",
+          "score": 0.49358039126951475,
+          "score_display": "0.494",
+          "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+          "text": "Exposing the Pitfalls of Shallow Copying\n\nIntroducing a new category of products to the store’s inventory didn’t affect the backup you created earlier. Now, try something different by adding oranges to the existing collection of fruits in the inventory. This will show you why a shallow copy isn’t the best choice in this scenario:\n\nLanguage: Python >>> pp(inventory[\"fruits\"]) {'apple': 50, 'banana': 30} >>> pp(backup[\"fruits\"]) {'apple': 50, 'banana': 30} >>> inventory[\"fruits\"][\"orange\"] = 40 >>> pp(inventory[\"fruits\"]) {'apple': 50, 'banana': 30, 'orange': 40} >>> pp(backup[\"fruits\"]) {'apple': 50, 'banana': 30, 'orange': 40}"
+        }
+      ],
+      "prompt_with_rag": "Вопрос: Можно ли с помощью среза получить представление (view) на данные объекта memoryview, не копируя их?\n\nФрагменты корпуса:\n[F51] Slicing a Python Sequence\n\nWhen you slice an entire range object, it doesn’t short-circuit to return the original object like other immutable sequences do. Instead, it creates a new, equivalent copy:\n\nLanguage: Python >>> signed_byte = range(-128, 128) >>> signed_byte[:] is signed_byte False\n\nThat’s irrelevant, though, as the sequence of numbers generated by a range object remains fixed until you potentially wrap it in a different container. Note that slicing one range object may sometimes produce another one with marginally different attribute values:\n\nLanguage: Python >>> range(0, 3, 2)[:] range(0, 4, 2) >>> range(0, 3, 2) == range(0, 4, 2) True >>> list(range(0, 3, 2)) [0, 2] >>> list(range(0, 4, 2)) [0, 2]\n\nIn this case, the resulting range object has a slightly different stop value computed by Python. Still, both objects are considered equal because they generate the same sequence of numbers.\n\nWhile slicing offers a quick and straightforward way to copy a Python sequence, the .copy() method is often preferred for containers that support it, particularly mutable ones like lists and dictionaries. In the next section, you’ll explore how this method works and compares to other copying techniques.\n\n[F49] Slicing a Python Sequence\n\nLanguage: Python >>> fruits[slice(1, 6)] ['banana', 'fig', 'kiwi', 'mango', 'orange'] >>> fruits[1:6] ['banana', 'fig', 'kiwi', 'mango', 'orange']\n\nIn fact, all three numbers are optional, defaulting to the first element’s index, the last element’s index, and a step of one, respectively. You can omit any combination of these numbers to achieve different slicing behaviors. However, from the object copying perspective, the following two variants are the most interesting:\n\nLanguage: Python >>> fruits[::] ['apple', 'banana', 'fig', 'kiwi', 'mango', 'orange', 'plum'] >>> fruits[:] ['apple', 'banana', 'fig', 'kiwi', 'mango', 'orange', 'plum']\n\nAlthough both approaches are equivalent, the highlighted line represents the most idiomatic way to create a shallow copy of a Python sequence. When you omit all three numbers, you’re slicing the entire sequence, effectively creating its copy. However, whether you’ll actually end up with a true clone or just another reference to the same object depends on the underlying sequence type. For example, compare mutable lists with immutable tuples:\n\n[F44] Exposing the Pitfalls of Shallow Copying\n\nIntroducing a new category of products to the store’s inventory didn’t affect the backup you created earlier. Now, try something different by adding oranges to the existing collection of fruits in the inventory. This will show you why a shallow copy isn’t the best choice in this scenario:\n\nLanguage: Python >>> pp(inventory[\"fruits\"]) {'apple': 50, 'banana': 30} >>> pp(backup[\"fruits\"]) {'apple': 50, 'banana': 30} >>> inventory[\"fruits\"][\"orange\"] = 40 >>> pp(inventory[\"fruits\"]) {'apple': 50, 'banana': 30, 'orange': 40} >>> pp(backup[\"fruits\"]) {'apple': 50, 'banana': 30, 'orange': 40}",
+      "prompt_without_rag": "Вопрос: Можно ли с помощью среза получить представление (view) на данные объекта memoryview, не копируя их?",
+      "answer_with_rag": "На основании переданных фрагментов корпуса ответить на этот вопрос невозможно.\n\nВ предоставленных фрагментах [F51], [F49] и [F44] подробно описывается поведение срезов (slicing) для таких типов данных, как `range`, `list` и `dict` (в контексте словарей), а также обсужаются аспекты поверхностного копирования (shallow copying) для изменяемых и неизменяемых последовательностей. Однако в этих фрагментах **отсутствует любая информация о типе данных `memoryview`**, его поведении при нарезке (slicing) или возможности создания представлений (views) без копирования данных.\n\nДля ответа на вопрос о `memoryview` необходимы сведения, касающиеся:\n1. Специфик работы типа `memoryview` в Python.\n2. Механизма создания срезов для объектов `memoryview`.\n3. Гарантий отсутствия копирования данных при нарезке `memoryview`.\n\nТак как такие данные в переданных фрагментах отсутствуют, я не могу подтвердить или опровергнуть утверждение, опираясь исключительно на корпус.",
+      "answer_without_rag": "В стандартной библиотеке Python (CPython) объект типа `memoryview` **не поддерживает** получение нового «представления» (view) на данные объекта `memoryview` с помощью среза (slicing) в том смысле, в котором это понимается для массивов numpy или некоторых специфических библиотек, не копируя при этом данные.\n\nКогда вы применяете срез к объекту `memoryview` (например, `mv[start:stop]`), Python создает **новый объект `memoryview`**, который ссылается на **подобласть** того же самого блока памяти. То есть данные **не копируются** в смысле аллокации нового блока памяти в куче. Новый объект `memoryview` является «видом» (view) на исходный буфер.\n\nОднако есть важные нюансы:\n\n1.  **Срез возвращает новый объект `memoryview`**:\n    ```python\n    import ctypes\n    buf = ctypes.create_string_buffer(10)\n    mv = memoryview(buf)\n    sliced_mv = mv[2:6]  # Новый object memoryview, но без копирования данных\n    ```\n    Объект `sliced_mv` и `mv` делят один и тот же блок памяти. Изменение через `sliced_mv` отразится на `buf` (и, соответственно, на `mv`).\n\n2.  **Ограничения**:\n    - `memoryview` не поддерживает все операции среза так же гибко, как `numpy.array` или `list`. Например, нельзя использовать отрицательные шаги (step) в общем случае (это зависит от реализации и типа буфера, но в CPython срез `mv[::2]` обычно не работает или приводит к ошибке для большинства буферов, кроме тех, где это поддерживается на уровне протокола).\n    - Если исходный объект поддерживает несколько видов (multi-dimensional views), срез может изменить форму и strides, но все равно ссылается на ту же память.\n\n3.  **Сравнение с numpy**:\n    В `numpy` срез массива создает новый объект массива, который является видом (view) на исходные данные (без копирования). В случае `memoryview` аналогично: срез создает новый объект `memoryview`, который является видом на исходный буфер.\n\n**Вывод**: Да, с помощью среза можно получить новый объект `memoryview`, который является «представлением» на данные исходного объекта, **не копируя сами данные**. Новый объект ссылается на ту же память.\n\n*Примечание: Если под «представлением» (view) вы имеете в виду создание нового объекта, который будет вести себя как отдельная сущность, но без дублирования памяти, то да — это именно то, что делает срез `memoryview`.*",
+      "created_at": "2026-12-16T11:35:32.999133+00:00"
+    }
+  }
+]

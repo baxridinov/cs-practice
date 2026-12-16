@@ -1,0 +1,127 @@
+[
+  {
+    "name": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+    "url": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations",
+    "raw": "sources/raw/py-library-stdtypes.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Mutable Sequence Types",
+    "url": "https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types",
+    "raw": "sources/raw/py-library-stdtypes.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Ranges",
+    "url": "https://docs.python.org/3/library/stdtypes.html#ranges",
+    "raw": "sources/raw/py-library-stdtypes.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 6. Expressions / 6.3. Primaries / 6.3.2. Subscriptions and slicings",
+    "url": "https://docs.python.org/3/reference/expressions.html#subscriptions-and-slicings",
+    "raw": "sources/raw/py-reference-expressions.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 3. Data model / 3.1. Objects, values and types",
+    "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types",
+    "raw": "sources/raw/py-reference-datamodel.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+    "url": "https://docs.python.org/3/tutorial/introduction.html#text",
+    "raw": "sources/raw/py-tutorial-introduction.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+    "url": "https://docs.python.org/3/tutorial/introduction.html#lists",
+    "raw": "sources/raw/py-tutorial-introduction.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 5. Data Structures / 5.2. The del statement",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html#the-del-statement",
+    "raw": "sources/raw/py-tutorial-datastructures.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: 5. Data Structures / 5.3. Tuples and Sequences",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences",
+    "raw": "sources/raw/py-tutorial-datastructures.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+    "url": "https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x",
+    "raw": "sources/raw/py-faq-programming.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Programming FAQ / Core language / How do I copy an object in Python?",
+    "url": "https://docs.python.org/3/faq/programming.html#how-do-i-copy-an-object-in-python",
+    "raw": "sources/raw/py-faq-programming.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Programming FAQ / Numbers and strings / How do I modify a string in place?",
+    "url": "https://docs.python.org/3/faq/programming.html#how-do-i-modify-a-string-in-place",
+    "raw": "sources/raw/py-faq-programming.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Programming FAQ / Sequences (tuples/lists) / What’s a negative index?",
+    "url": "https://docs.python.org/3/faq/programming.html#what-s-a-negative-index",
+    "raw": "sources/raw/py-faq-programming.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Programming FAQ / Sequences (tuples/lists) / How do I create a multidimensional list?",
+    "url": "https://docs.python.org/3/faq/programming.html#how-do-i-create-a-multidimensional-list",
+    "raw": "sources/raw/py-faq-programming.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: copy — Shallow and deep copy operations",
+    "url": "https://docs.python.org/3/library/copy.html#module-copy",
+    "raw": "sources/raw/py-library-copy.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: Built-in functions / class slice(stop, /)",
+    "url": "https://docs.python.org/3/library/functions.html#slice",
+    "raw": "sources/raw/py-library-functions.html"
+  },
+  {
+    "name": "Python 3.15.3 documentation: itertools.islice(iterable, stop)",
+    "url": "https://docs.python.org/3/library/itertools.html#itertools.islice",
+    "raw": "sources/raw/py-library-itertools.html"
+  },
+  {
+    "name": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Getting the Big Picture of Object Copying / Python’s Reference Binding",
+    "url": "https://realpython.com/copying-python-objects/#pythons-reference-binding",
+    "raw": "sources/raw/realpython-copying-python-objects.html"
+  },
+  {
+    "name": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Shallow Copy: Duplicating Object References",
+    "url": "https://realpython.com/copying-python-objects/#shallow-copy-duplicating-object-references",
+    "raw": "sources/raw/realpython-copying-python-objects.html"
+  },
+  {
+    "name": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+    "url": "https://realpython.com/copying-python-objects/#exposing-the-pitfalls-of-shallow-copying",
+    "raw": "sources/raw/realpython-copying-python-objects.html"
+  },
+  {
+    "name": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Deep Copy: Creating Independent Clones",
+    "url": "https://realpython.com/copying-python-objects/#deep-copy-creating-independent-clones",
+    "raw": "sources/raw/realpython-copying-python-objects.html"
+  },
+  {
+    "name": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+    "url": "https://realpython.com/copying-python-objects/#slicing-a-python-sequence",
+    "raw": "sources/raw/realpython-copying-python-objects.html"
+  },
+  {
+    "name": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+    "url": "https://realpython.com/python-list/#retrieving-multiple-items-from-a-list-slicing",
+    "raw": "sources/raw/realpython-python-list.html"
+  },
+  {
+    "name": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+    "url": "https://realpython.com/python-list/#shallow-copies-of-a-list",
+    "raw": "sources/raw/realpython-python-list.html"
+  },
+  {
+    "name": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Deep Copies of a List",
+    "url": "https://realpython.com/python-list/#deep-copies-of-a-list",
+    "raw": "sources/raw/realpython-python-list.html"
+  }
+]

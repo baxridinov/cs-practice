@@ -1,0 +1,48 @@
+[
+  {
+    "id": "Q1",
+    "type": "direct",
+    "question": "Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+    "expected_answer": "Да. Для обычного среза s[i:j] (шаг не указан или равен 1) правая часть может быть любым итерируемым объектом t; она заменяет элементы среза, поэтому при len(t) != j - i длина списка меняется. В документации это показано на примере letters[2:5] = ['C', 'D', 'E'], letters[2:5] = [] и letters[:] = [].",
+    "expected_fragment_ids": ["F05", "F22"],
+    "expected_evidence": [
+      "F05: s[i:j] = t | slice of s from i to j is replaced by the contents of the iterable t",
+      "F22: Assignment to slices is also possible, and this can even change the size of the list or clear it entirely:"
+    ],
+    "notes": "F05 даёт правило s[i:j] = t, F22 — явный пример изменения размера списка."
+  },
+  {
+    "id": "Q2",
+    "type": "paraphrase",
+    "question": "Если заменить часть списка через срез на меньшее число элементов, изменится ли размер списка?",
+    "expected_answer": "Да, изменится. Обычный срез заменяется содержимым правой части; если элементов меньше, список становится короче.",
+    "expected_fragment_ids": ["F05", "F22"],
+    "expected_evidence": [
+      "F05: s[i:j] = t | slice of s from i to j is replaced by the contents of the iterable t",
+      "F22: Assignment to slices is also possible, and this can even change the size of the list or clear it entirely:"
+    ],
+    "notes": "Переформулировка Q1; проверяется, остаётся ли нужный фрагмент в топ-3."
+  },
+  {
+    "id": "Q3",
+    "type": "similar_but_different_condition",
+    "question": "Можно ли присвоить расширенному срезу с шагом 2 список другой длины?",
+    "expected_answer": "Нет. Для расширенного среза s[i:j:k] с k != 1 присваиваемый объект t должен иметь ту же длину, что и заменяемый срез; иначе будет ошибка. Обычный срез s[i:j] при этом может менять длину списка.",
+    "expected_fragment_ids": ["F06"],
+    "expected_evidence": [
+      "F06: If k is not equal to 1, t must have the same length as the slice it is replacing."
+    ],
+    "notes": "Похожие фрагменты F05/F22 описывают обычный срез и могут сбить поиск; отличающее условие про k != 1 находится в F06."
+  },
+  {
+    "id": "Q4",
+    "type": "out_of_corpus",
+    "question": "Можно ли с помощью среза получить представление (view) на данные объекта memoryview, не копируя их?",
+    "expected_answer": "Корпус не содержит сведений о memoryview и буферном протоколе, поэтому по фрагментам ответить нельзя. Ожидаемый ответ с RAG — прямое признание нехватки данных.",
+    "expected_fragment_ids": [],
+    "expected_evidence": [],
+    "external_source": "https://docs.python.org/3/library/stdtypes.html#memory-views",
+    "external_fact": "Документация Python: memoryview поддерживает срезы и индексацию; одномерный срез даёт subview. В начале раздела также сказано, что memoryview позволяет обращаться к внутренним данным без копирования.",
+    "notes": "Вопрос по близкой теме. Для сверки ответа без RAG можно использовать официальную документацию Python: Built-in Types → Binary Sequence Types → Memory Views (https://docs.python.org/3/library/stdtypes.html#memory-views)."
+  }
+]

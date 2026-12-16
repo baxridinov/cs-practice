@@ -1,0 +1,562 @@
+{
+  "fragments": 60,
+  "sources": 25,
+  "token_estimate_min": 76,
+  "token_estimate_max": 300,
+  "token_estimate_total": 13339,
+  "short_fragments_under_150": [
+    "F13",
+    "F30",
+    "F32",
+    "F38"
+  ],
+  "long_fragments_over_300": [],
+  "fragment_stats": [
+    {
+      "id": "F01",
+      "tokens_estimate": 275,
+      "words": 206,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "tokens_actual": 275
+    },
+    {
+      "id": "F02",
+      "tokens_estimate": 300,
+      "words": 182,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "tokens_actual": 261
+    },
+    {
+      "id": "F03",
+      "tokens_estimate": 272,
+      "words": 199,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "tokens_actual": 259
+    },
+    {
+      "id": "F04",
+      "tokens_estimate": 190,
+      "words": 159,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Common Sequence Operations",
+      "tokens_actual": 196
+    },
+    {
+      "id": "F05",
+      "tokens_estimate": 294,
+      "words": 205,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Mutable Sequence Types",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Mutable Sequence Types",
+      "tokens_actual": 275
+    },
+    {
+      "id": "F06",
+      "tokens_estimate": 237,
+      "words": 169,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Mutable Sequence Types",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Mutable Sequence Types",
+      "tokens_actual": 229
+    },
+    {
+      "id": "F07",
+      "tokens_estimate": 235,
+      "words": 185,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "tokens_actual": 232
+    },
+    {
+      "id": "F08",
+      "tokens_estimate": 274,
+      "words": 141,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "tokens_actual": 291
+    },
+    {
+      "id": "F09",
+      "tokens_estimate": 217,
+      "words": 144,
+      "heading": "Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "source": "Python 3.15.3 documentation: Built-in Types / Sequence Types — list, tuple, range / Ranges",
+      "tokens_actual": 231
+    },
+    {
+      "id": "F10",
+      "tokens_estimate": 261,
+      "words": 177,
+      "heading": "6. Expressions / 6.3. Primaries / 6.3.2. Subscriptions and slicings",
+      "source": "Python 3.15.3 documentation: 6. Expressions / 6.3. Primaries / 6.3.2. Subscriptions and slicings",
+      "tokens_actual": 274
+    },
+    {
+      "id": "F11",
+      "tokens_estimate": 274,
+      "words": 147,
+      "heading": "6. Expressions / 6.3. Primaries / 6.3.2. Subscriptions and slicings",
+      "source": "Python 3.15.3 documentation: 6. Expressions / 6.3. Primaries / 6.3.2. Subscriptions and slicings",
+      "tokens_actual": 270
+    },
+    {
+      "id": "F12",
+      "tokens_estimate": 210,
+      "words": 161,
+      "heading": "3. Data model / 3.1. Objects, values and types",
+      "source": "Python 3.15.3 documentation: 3. Data model / 3.1. Objects, values and types",
+      "tokens_actual": 210
+    },
+    {
+      "id": "F13",
+      "tokens_estimate": 122,
+      "words": 99,
+      "heading": "3. Data model / 3.1. Objects, values and types",
+      "source": "Python 3.15.3 documentation: 3. Data model / 3.1. Objects, values and types",
+      "tokens_actual": 123
+    },
+    {
+      "id": "F14",
+      "tokens_estimate": 197,
+      "words": 166,
+      "heading": "3. Data model / 3.1. Objects, values and types",
+      "source": "Python 3.15.3 documentation: 3. Data model / 3.1. Objects, values and types",
+      "tokens_actual": 195
+    },
+    {
+      "id": "F15",
+      "tokens_estimate": 151,
+      "words": 90,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "tokens_actual": 155
+    },
+    {
+      "id": "F16",
+      "tokens_estimate": 181,
+      "words": 110,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "tokens_actual": 190
+    },
+    {
+      "id": "F17",
+      "tokens_estimate": 255,
+      "words": 151,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "tokens_actual": 252
+    },
+    {
+      "id": "F18",
+      "tokens_estimate": 299,
+      "words": 178,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.2. Text",
+      "tokens_actual": 309
+    },
+    {
+      "id": "F19",
+      "tokens_estimate": 162,
+      "words": 103,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "tokens_actual": 176
+    },
+    {
+      "id": "F20",
+      "tokens_estimate": 178,
+      "words": 110,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "tokens_actual": 230
+    },
+    {
+      "id": "F21",
+      "tokens_estimate": 209,
+      "words": 125,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "tokens_actual": 212
+    },
+    {
+      "id": "F22",
+      "tokens_estimate": 294,
+      "words": 117,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "tokens_actual": 239
+    },
+    {
+      "id": "F23",
+      "tokens_estimate": 167,
+      "words": 66,
+      "heading": "3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "tokens_actual": 144
+    },
+    {
+      "id": "F24",
+      "tokens_estimate": 214,
+      "words": 137,
+      "heading": "5. Data Structures / 5.2. The del statement",
+      "source": "Python 3.15.3 documentation: 5. Data Structures / 5.2. The del statement",
+      "tokens_actual": 240
+    },
+    {
+      "id": "F25",
+      "tokens_estimate": 244,
+      "words": 119,
+      "heading": "5. Data Structures / 5.3. Tuples and Sequences",
+      "source": "Python 3.15.3 documentation: 5. Data Structures / 5.3. Tuples and Sequences",
+      "tokens_actual": 291
+    },
+    {
+      "id": "F26",
+      "tokens_estimate": 268,
+      "words": 226,
+      "heading": "5. Data Structures / 5.3. Tuples and Sequences",
+      "source": "Python 3.15.3 documentation: 5. Data Structures / 5.3. Tuples and Sequences",
+      "tokens_actual": 296
+    },
+    {
+      "id": "F27",
+      "tokens_estimate": 210,
+      "words": 160,
+      "heading": "Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "tokens_actual": 210
+    },
+    {
+      "id": "F28",
+      "tokens_estimate": 295,
+      "words": 230,
+      "heading": "Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "tokens_actual": 299
+    },
+    {
+      "id": "F29",
+      "tokens_estimate": 225,
+      "words": 170,
+      "heading": "Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Core language / Why did changing list ‘y’ also change list ‘x’?",
+      "tokens_actual": 231
+    },
+    {
+      "id": "F30",
+      "tokens_estimate": 76,
+      "words": 51,
+      "heading": "Programming FAQ / Core language / How do I copy an object in Python?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Core language / How do I copy an object in Python?",
+      "tokens_actual": 77
+    },
+    {
+      "id": "F31",
+      "tokens_estimate": 229,
+      "words": 109,
+      "heading": "Programming FAQ / Numbers and strings / How do I modify a string in place?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Numbers and strings / How do I modify a string in place?",
+      "tokens_actual": 206
+    },
+    {
+      "id": "F32",
+      "tokens_estimate": 120,
+      "words": 89,
+      "heading": "Programming FAQ / Sequences (tuples/lists) / What’s a negative index?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Sequences (tuples/lists) / What’s a negative index?",
+      "tokens_actual": 117
+    },
+    {
+      "id": "F33",
+      "tokens_estimate": 285,
+      "words": 202,
+      "heading": "Programming FAQ / Sequences (tuples/lists) / How do I create a multidimensional list?",
+      "source": "Python 3.15.3 documentation: Programming FAQ / Sequences (tuples/lists) / How do I create a multidimensional list?",
+      "tokens_actual": 293
+    },
+    {
+      "id": "F34",
+      "tokens_estimate": 163,
+      "words": 120,
+      "heading": "copy — Shallow and deep copy operations",
+      "source": "Python 3.15.3 documentation: copy — Shallow and deep copy operations",
+      "tokens_actual": 163
+    },
+    {
+      "id": "F35",
+      "tokens_estimate": 234,
+      "words": 196,
+      "heading": "copy — Shallow and deep copy operations",
+      "source": "Python 3.15.3 documentation: copy — Shallow and deep copy operations",
+      "tokens_actual": 241
+    },
+    {
+      "id": "F36",
+      "tokens_estimate": 277,
+      "words": 207,
+      "heading": "copy — Shallow and deep copy operations",
+      "source": "Python 3.15.3 documentation: copy — Shallow and deep copy operations",
+      "tokens_actual": 270
+    },
+    {
+      "id": "F37",
+      "tokens_estimate": 172,
+      "words": 106,
+      "heading": "Built-in functions / class slice(stop, /)",
+      "source": "Python 3.15.3 documentation: Built-in functions / class slice(stop, /)",
+      "tokens_actual": 166
+    },
+    {
+      "id": "F38",
+      "tokens_estimate": 140,
+      "words": 101,
+      "heading": "itertools.islice(iterable, stop)",
+      "source": "Python 3.15.3 documentation: itertools.islice(iterable, stop)",
+      "tokens_actual": 146
+    },
+    {
+      "id": "F39",
+      "tokens_estimate": 219,
+      "words": 136,
+      "heading": "itertools.islice(iterable, stop)",
+      "source": "Python 3.15.3 documentation: itertools.islice(iterable, stop)",
+      "tokens_actual": 218
+    },
+    {
+      "id": "F40",
+      "tokens_estimate": 201,
+      "words": 162,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Getting the Big Picture of Object Copying / Python’s Reference Binding",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Getting the Big Picture of Object Copying / Python’s Reference Binding",
+      "tokens_actual": 198
+    },
+    {
+      "id": "F41",
+      "tokens_estimate": 158,
+      "words": 140,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Getting the Big Picture of Object Copying / Python’s Reference Binding",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Getting the Big Picture of Object Copying / Python’s Reference Binding",
+      "tokens_actual": 162
+    },
+    {
+      "id": "F42",
+      "tokens_estimate": 238,
+      "words": 194,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Shallow Copy: Duplicating Object References",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Shallow Copy: Duplicating Object References",
+      "tokens_actual": 235
+    },
+    {
+      "id": "F43",
+      "tokens_estimate": 259,
+      "words": 212,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Shallow Copy: Duplicating Object References",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Shallow Copy: Duplicating Object References",
+      "tokens_actual": 260
+    },
+    {
+      "id": "F44",
+      "tokens_estimate": 195,
+      "words": 88,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+      "tokens_actual": 185
+    },
+    {
+      "id": "F45",
+      "tokens_estimate": 297,
+      "words": 229,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Exposing the Pitfalls of Shallow Copying",
+      "tokens_actual": 292
+    },
+    {
+      "id": "F46",
+      "tokens_estimate": 292,
+      "words": 248,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Deep Copy: Creating Independent Clones",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Understanding Shallow and Deep Copying / Deep Copy: Creating Independent Clones",
+      "tokens_actual": 299
+    },
+    {
+      "id": "F47",
+      "tokens_estimate": 184,
+      "words": 152,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "tokens_actual": 185
+    },
+    {
+      "id": "F48",
+      "tokens_estimate": 221,
+      "words": 132,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "tokens_actual": 209
+    },
+    {
+      "id": "F49",
+      "tokens_estimate": 292,
+      "words": 160,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "tokens_actual": 266
+    },
+    {
+      "id": "F50",
+      "tokens_estimate": 238,
+      "words": 172,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "tokens_actual": 223
+    },
+    {
+      "id": "F51",
+      "tokens_estimate": 287,
+      "words": 190,
+      "heading": "How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "source": "Real Python: How to Copy Objects in Python: Shallow vs Deep Copy Explained / Exploring the Techniques of Copying in Python / Slicing a Python Sequence",
+      "tokens_actual": 291
+    },
+    {
+      "id": "F52",
+      "tokens_estimate": 161,
+      "words": 136,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "tokens_actual": 167
+    },
+    {
+      "id": "F53",
+      "tokens_estimate": 193,
+      "words": 158,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "tokens_actual": 195
+    },
+    {
+      "id": "F54",
+      "tokens_estimate": 270,
+      "words": 140,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "tokens_actual": 226
+    },
+    {
+      "id": "F55",
+      "tokens_estimate": 161,
+      "words": 131,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "tokens_actual": 164
+    },
+    {
+      "id": "F56",
+      "tokens_estimate": 215,
+      "words": 142,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "tokens_actual": 200
+    },
+    {
+      "id": "F57",
+      "tokens_estimate": 210,
+      "words": 156,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "tokens_actual": 203
+    },
+    {
+      "id": "F58",
+      "tokens_estimate": 297,
+      "words": 190,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Shallow Copies of a List",
+      "tokens_actual": 274
+    },
+    {
+      "id": "F59",
+      "tokens_estimate": 164,
+      "words": 140,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Deep Copies of a List",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Deep Copies of a List",
+      "tokens_actual": 164
+    },
+    {
+      "id": "F60",
+      "tokens_estimate": 181,
+      "words": 148,
+      "heading": "Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Deep Copies of a List",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Creating Copies of a List / Deep Copies of a List",
+      "tokens_actual": 181
+    }
+  ],
+  "tokenizer_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+  "actual_token_min": 77,
+  "actual_token_max": 309,
+  "actual_token_total": 13271,
+  "actual_short_fragments_under_150": [
+    "F13",
+    "F23",
+    "F30",
+    "F32",
+    "F38"
+  ],
+  "actual_long_fragments_over_300": [
+    "F18"
+  ],
+  "token_budget": {
+    "answer_token_limit": 1500,
+    "budget_limit": 4000,
+    "max_prompt_tokens": 980,
+    "max_total_with_answer_limit": 2480,
+    "by_question": {
+      "Q1": {
+        "prompt_tokens": {
+          "with_rag": 883,
+          "without_rag": 225
+        },
+        "answer_tokens": {
+          "with_rag": 103,
+          "without_rag": 118
+        },
+        "max_total_with_answer_limit": 2383
+      },
+      "Q2": {
+        "prompt_tokens": {
+          "with_rag": 900,
+          "without_rag": 212
+        },
+        "answer_tokens": {
+          "with_rag": 93,
+          "without_rag": 300
+        },
+        "max_total_with_answer_limit": 2400
+      },
+      "Q3": {
+        "prompt_tokens": {
+          "with_rag": 836,
+          "without_rag": 211
+        },
+        "answer_tokens": {
+          "with_rag": 271,
+          "without_rag": 170
+        },
+        "max_total_with_answer_limit": 2336
+      },
+      "Q4": {
+        "prompt_tokens": {
+          "with_rag": 980,
+          "without_rag": 215
+        },
+        "answer_tokens": {
+          "with_rag": 239,
+          "without_rag": 604
+        },
+        "max_total_with_answer_limit": 2480
+      }
+    }
+  }
+}

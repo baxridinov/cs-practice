@@ -1,0 +1,8 @@
+{
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "dimension": 1024,
+  "fragments": 60,
+  "document_prefix": "",
+  "query_prefix": "",
+  "created_at": "2026-12-16T11:29:29.049313+00:00"
+}

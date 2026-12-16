@@ -1,0 +1,33 @@
+{
+  "question": "Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "llm_model": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+  "retrieved": [
+    {
+      "id": "F22",
+      "score": 0.6777888727131898,
+      "score_display": "0.678",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "text": "3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]"
+    },
+    {
+      "id": "F20",
+      "score": 0.6039360378692179,
+      "score_display": "0.604",
+      "source": "Python 3.15.3 documentation: 3. An Informal Introduction to Python / 3.1. Using Python as a Calculator / 3.1.3. Lists",
+      "text": "3.1.3. Lists\n\nLists also support operations like concatenation:\n\n>>> squares + [36, 49, 64, 81, 100]\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nUnlike strings, which are immutable, lists are a mutable type, i.e. it is possible to change their content:\n\n>>> cubes = [1, 8, 27, 65, 125]  # something's wrong here\n>>> 4 ** 3  # the cube of 4 is 64, not 65!\n64\n>>> cubes[3] = 64  # replace the wrong value\n>>> cubes\n[1, 8, 27, 64, 125]\n\nYou can also add new items at the end of the list, by using the list.append() method (we will see more about methods later):"
+    },
+    {
+      "id": "F55",
+      "score": 0.5887213461331624,
+      "score_display": "0.589",
+      "source": "Real Python: Python's list Data Type: A Deep Dive With Examples / Retrieving Multiple Items From a List: Slicing",
+      "text": "Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list."
+    }
+  ],
+  "prompt_with_rag": "Вопрос: Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].\n\nФрагменты корпуса:\n[F22] 3.1.3. Lists\n\n>>> correct_rgba = rgba[:]\n>>> correct_rgba[-1] = \"Alpha\"\n>>> correct_rgba\n['Red', 'Green', 'Blue', 'Alpha']\n>>> rgba\n['Red', 'Green', 'Blue', 'Alph']\n\nAssignment to slices is also possible, and this can even change the size of the list or clear it entirely:\n\n>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> letters\n['a', 'b', 'c', 'd', 'e', 'f', 'g']\n>>> # replace some values\n>>> letters[2:5] = ['C', 'D', 'E']\n>>> letters\n['a', 'b', 'C', 'D', 'E', 'f', 'g']\n>>> # now remove them\n>>> letters[2:5] = []\n>>> letters\n['a', 'b', 'f', 'g']\n>>> # clear the list by replacing all the elements with an empty list\n>>> letters[:] = []\n>>> letters\n[]\n\n[F20] 3.1.3. Lists\n\nLists also support operations like concatenation:\n\n>>> squares + [36, 49, 64, 81, 100]\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nUnlike strings, which are immutable, lists are a mutable type, i.e. it is possible to change their content:\n\n>>> cubes = [1, 8, 27, 65, 125]  # something's wrong here\n>>> 4 ** 3  # the cube of 4 is 64, not 65!\n64\n>>> cubes[3] = 64  # replace the wrong value\n>>> cubes\n[1, 8, 27, 64, 125]\n\nYou can also add new items at the end of the list, by using the list.append() method (we will see more about methods later):\n\n[F55] Retrieving Multiple Items From a List: Slicing\n\nIn these examples, your color list has seven items, so len(colors) returns 7. In the first example, you use a negative value for start. The first item of colors is at index -7. Because -8 < -7, Python replaces your start value with 0, which results in a slice that contains the items from 0 to the end of the list.\n\nIn the second example, you use a start value that’s greater than the length of colors. Because there’s nothing to retrieve beyond the end of the list, Python returns an empty list. In the final example, you use a stop value that’s greater than the length of colors. In this case, Python retrieves all the items up to the end of the list.",
+  "prompt_without_rag": "Вопрос: Можно ли присваиванием обычному срезу списка изменить длину списка? Например, lst[2:5] = [10, 20].",
+  "answer_with_rag": "Да, присваивание обычному срезу списка может изменить длину списка. Присваивание срезам является возможным, и оно способно изменить размер списка или полностью его очистить [F22]. В качестве примера, если выполнить присваивание `letters[2:5] = ['C', 'D', 'E']`, элементы заменяются, а если выполнить `letters[2:5] = []`, элементы удаляются, что изменяет длину списка [F22].",
+  "answer_without_rag": "Да, присваивание обычному срезу списка может изменить его длину. В Python операция `lst[2:5] = [10, 20]` заменяет элементы в диапазоне от индекса 2 до 4 (не включая 5) на новые элементы из правой части выражения. Поскольку длина левого среза (3 элемента) и правого списка (2 элемента) отличается, общая длина исходного списка изменится.\n\n**Ответ:** Да, можно. Присваивание с different длиной списку изменит длину исходного списка.",
+  "created_at": "2026-12-16T11:34:46.472439+00:00"
+}

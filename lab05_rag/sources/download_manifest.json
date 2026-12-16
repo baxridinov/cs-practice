@@ -1,0 +1,68 @@
+[
+  {
+    "name": "py-tutorial-introduction",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "file": "py-tutorial-introduction.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-tutorial-datastructures",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "file": "py-tutorial-datastructures.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-reference-expressions",
+    "url": "https://docs.python.org/3/reference/expressions.html",
+    "file": "py-reference-expressions.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-reference-datamodel",
+    "url": "https://docs.python.org/3/reference/datamodel.html",
+    "file": "py-reference-datamodel.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-library-stdtypes",
+    "url": "https://docs.python.org/3/library/stdtypes.html",
+    "file": "py-library-stdtypes.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-library-copy",
+    "url": "https://docs.python.org/3/library/copy.html",
+    "file": "py-library-copy.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-library-functions",
+    "url": "https://docs.python.org/3/library/functions.html",
+    "file": "py-library-functions.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-library-itertools",
+    "url": "https://docs.python.org/3/library/itertools.html",
+    "file": "py-library-itertools.html",
+    "status": "cached"
+  },
+  {
+    "name": "py-faq-programming",
+    "url": "https://docs.python.org/3/faq/programming.html",
+    "file": "py-faq-programming.html",
+    "status": "cached"
+  },
+  {
+    "name": "realpython-copying-python-objects",
+    "url": "https://realpython.com/copying-python-objects/",
+    "file": "realpython-copying-python-objects.html",
+    "status": "cached"
+  },
+  {
+    "name": "realpython-python-list",
+    "url": "https://realpython.com/python-list/",
+    "file": "realpython-python-list.html",
+    "status": "cached"
+  }
+]
